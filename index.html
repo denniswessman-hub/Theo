@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vägbanan — lärplattform för Arbete på väg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asfalt:#16181A;
+  --asfalt-mjuk:#2B2F33;
+  --papper:#F2EFE6;
+  --papper-mork:#E5E0D2;
+  --orange:#E8631C;
+  --fluor:#D9F24B;
+  --gron:#2F6B4F;
+  --rod:#B33A2B;
+  --grå:#6B6A65;
+  --linje:#D6D0C0;
+  --display:'Barlow Condensed',Arial Narrow,sans-serif;
+  --brod:'Inter',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--papper);
+  color:var(--asfalt);
+  font-family:var(--brod);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+/* ---- signaturelement: markeringsskärm-remsan ---- */
+.remsa{
+  height:12px;
+  background-image:repeating-linear-gradient(115deg,var(--asfalt) 0 16px,var(--orange) 16px 32px);
+}
+.remsa--smal{height:6px}
+
+/* ---- topp ---- */
+header{background:var(--asfalt);color:var(--papper);padding:44px 0 0}
+.marke{
+  display:inline-flex;align-items:center;gap:7px;
+  border:2px solid var(--fluor);color:var(--fluor);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  padding:5px 10px;text-transform:uppercase;margin-bottom:18px;
+}
+h1{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(44px,10vw,86px);line-height:.92;
+  letter-spacing:-.015em;text-transform:uppercase;
+}
+h1 em{font-style:normal;color:var(--orange)}
+.ingress{
+  max-width:52ch;color:#B9B6AE;font-size:16px;margin-top:18px;padding-bottom:34px;
+}
+.ingress strong{color:var(--papper);font-weight:600}
+
+/* ---- flikar ---- */
+nav.flikar{
+  position:sticky;top:0;z-index:40;
+  background:var(--papper);border-bottom:1px solid var(--linje);
+}
+.flikrad{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.flikrad::-webkit-scrollbar{display:none}
+.flik{
+  font-family:var(--display);font-weight:600;font-size:19px;
+  text-transform:uppercase;letter-spacing:.02em;
+  background:none;border:none;border-bottom:3px solid transparent;
+  padding:16px 18px 13px;cursor:pointer;color:var(--grå);white-space:nowrap;
+  font-family:var(--display);
+}
+.flik:hover{color:var(--asfalt)}
+.flik[aria-selected="true"]{color:var(--asfalt);border-bottom-color:var(--orange)}
+.flik:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+
+main{padding:38px 0 90px;min-height:60vh}
+.panel[hidden]{display:none}
+
+h2.avsnitt{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:32px;line-height:1;letter-spacing:-.01em;margin-bottom:6px;
+}
+.underrad{color:var(--grå);font-size:15px;margin-bottom:26px;max-width:60ch}
+
+/* ---- kunskapsmoduler ---- */
+.modul{
+  background:#fff;border:1px solid var(--linje);margin-bottom:12px;
+}
+.modul__knapp{
+  width:100%;background:none;border:none;cursor:pointer;text-align:left;
+  display:flex;align-items:center;gap:14px;padding:18px 18px;font-family:var(--brod);
+}
+.modul__knapp:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.modul__nr{
+  font-family:var(--mono);font-size:12px;color:var(--orange);
+  border:1.5px solid var(--orange);padding:4px 7px;flex-shrink:0;
+}
+.modul__titel{
+  font-family:var(--display);font-weight:600;font-size:23px;
+  text-transform:uppercase;line-height:1.05;flex:1;letter-spacing:.01em;
+}
+.modul__pil{color:var(--grå);font-size:22px;line-height:1;transition:transform .2s}
+.modul[data-open="true"] .modul__pil{transform:rotate(90deg)}
+.modul__kropp{padding:0 18px 24px;border-top:1px solid var(--linje);margin-top:-1px}
+.modul__kropp>*:first-child{margin-top:20px}
+.modul__kropp h3{
+  font-family:var(--display);font-size:19px;text-transform:uppercase;
+  font-weight:600;margin:22px 0 7px;letter-spacing:.01em;
+}
+.modul__kropp p{margin-bottom:12px;font-size:15.5px}
+.modul__kropp ul{margin:0 0 14px 0;padding-left:0;list-style:none}
+.modul__kropp li{
+  position:relative;padding-left:20px;margin-bottom:8px;font-size:15.5px;
+}
+.modul__kropp li::before{
+  content:"";position:absolute;left:0;top:.62em;
+  width:9px;height:9px;background:var(--orange);
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.nyckel{
+  background:var(--asfalt);color:var(--papper);padding:16px 18px;margin:16px 0;
+}
+.nyckel__rubrik{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--fluor);margin-bottom:7px;
+}
+.nyckel p{margin:0;font-size:15px;color:#DCD9D1}
+.formel{
+  font-family:var(--mono);font-size:17px;color:var(--fluor);
+  display:block;margin:8px 0 4px;
+}
+table.data{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+table.data th{
+  text-align:left;background:var(--papper-mork);font-family:var(--display);
+  text-transform:uppercase;font-size:15px;letter-spacing:.02em;
+  padding:8px 10px;border:1px solid var(--linje);font-weight:600;
+}
+table.data td{padding:8px 10px;border:1px solid var(--linje);vertical-align:top}
+table.data td:first-child{font-weight:600}
+
+/* ---- quiz ---- */
+.valrad{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{
+  font-family:var(--brod);font-size:13.5px;font-weight:600;
+  border:1.5px solid var(--linje);background:#fff;color:var(--asfalt);
+  padding:8px 13px;cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--asfalt);color:var(--papper);border-color:var(--asfalt)}
+.chip:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+.knapp{
+  font-family:var(--display);font-weight:600;font-size:19px;text-transform:uppercase;
+  letter-spacing:.02em;background:var(--orange);color:var(--asfalt);
+  border:none;padding:12px 24px;cursor:pointer;
+}
+.knapp:hover{background:#d25714}
+.knapp:focus-visible{outline:2px solid var(--asfalt);outline-offset:2px}
+.knapp--tyst{background:var(--asfalt);color:var(--papper)}
+.knapp--tyst:hover{background:var(--asfalt-mjuk)}
+
+.matare{margin-bottom:20px}
+.matare__topp{
+  display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:12px;letter-spacing:.06em;margin-bottom:6px;text-transform:uppercase;
+}
+.matare__spar{height:10px;background:var(--papper-mork);overflow:hidden}
+.matare__fyll{
+  height:100%;width:0;transition:width .3s ease;
+  background-image:repeating-linear-gradient(115deg,var(--asfalt) 0 10px,var(--orange) 10px 20px);
+}
+
+.kort{background:#fff;border:1px solid var(--linje);padding:24px 22px}
+.kort__kategori{
+  font-family:var(--mono);font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:10px;
+}
+.fraga{font-family:var(--display);font-size:26px;line-height:1.15;font-weight:600;margin-bottom:20px}
+.svarslista{display:flex;flex-direction:column;gap:9px}
+.svar{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;
+  font-family:var(--brod);font-size:15.5px;font-weight:500;
+  background:#fff;border:1.5px solid var(--linje);padding:13px 15px;cursor:pointer;
+  color:var(--asfalt);
+}
+.svar:hover:not(:disabled){border-color:var(--asfalt)}
+.svar:disabled{cursor:default}
+.svar:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.svar__bokstav{
+  font-family:var(--mono);font-size:12px;color:var(--grå);
+  border:1.5px solid var(--linje);padding:2px 6px;flex-shrink:0;margin-top:1px;
+}
+.svar.ratt{border-color:var(--gron);background:#EEF4EF}
+.svar.ratt .svar__bokstav{border-color:var(--gron);color:var(--gron)}
+.svar.fel{border-color:var(--rod);background:#FBEEEC}
+.svar.fel .svar__bokstav{border-color:var(--rod);color:var(--rod)}
+
+.forklaring{
+  margin-top:18px;border-left:4px solid var(--orange);
+  background:#FAF8F1;padding:14px 16px;font-size:15px;
+}
+.forklaring b{font-family:var(--display);text-transform:uppercase;font-size:16px;letter-spacing:.02em}
+.kortfot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px;flex-wrap:wrap}
+.rakning{font-family:var(--mono);font-size:13px;color:var(--grå)}
+
+.resultat{background:var(--asfalt);color:var(--papper);padding:36px 24px;text-align:center}
+.resultat__siffra{font-family:var(--display);font-size:82px;line-height:.9;font-weight:700}
+.resultat__siffra span{color:var(--orange)}
+.resultat__etikett{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--fluor);margin-bottom:12px;
+}
+.resultat p{color:#B9B6AE;max-width:44ch;margin:14px auto 0;font-size:15px}
+.missar{margin-top:26px;text-align:left}
+.missar h3{
+  font-family:var(--display);text-transform:uppercase;font-size:22px;
+  margin-bottom:12px;letter-spacing:.01em;
+}
+.miss{background:#fff;border:1px solid var(--linje);border-left:4px solid var(--rod);padding:14px 16px;margin-bottom:10px}
+.miss__f{font-weight:600;font-size:15.5px;margin-bottom:6px}
+.miss__r{font-size:14.5px;color:var(--gron);font-weight:600}
+.miss__e{font-size:14.5px;color:var(--grå);margin-top:6px}
+
+/* ---- facit ---- */
+.facitpost{border-bottom:1px solid var(--linje);padding:16px 0}
+.facitpost:last-child{border-bottom:none}
+.facitpost__kat{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--orange);
+}
+.facitpost__f{font-weight:600;margin:5px 0 6px;font-size:16px}
+.facitpost__s{font-size:15px}
+.facitpost__s b{color:var(--gron)}
+.facitpost__e{font-size:14.5px;color:var(--grå);margin-top:5px}
+
+footer{background:var(--asfalt);color:#8A8880;font-size:13.5px;padding:26px 0 34px}
+footer a{color:var(--fluor)}
+footer p{max-width:64ch}
+
+@media (max-width:600px){
+  .fraga{font-size:22px}
+  h2.avsnitt{font-size:26px}
+  .resultat__siffra{font-size:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="remsa"></div>
+
+<header>
+  <div class="wrap">
+    <span class="marke">Övningsmaterial · TRVK Apv</span>
+    <h1>Väg<em>banan</em></h1>
+    <p class="ingress">
+      En lärplattform för <strong>Arbete på väg</strong> — hastighet och skyddszoner,
+      utmärkning och vägmärken, TMA och skyddsfordon samt uppställning enligt TA-plan.
+      Läs kunskapsbanken, kör ett quiz, plugga på facit.
+    </p>
+  </div>
+</header>
+
+<div class="remsa remsa--smal"></div>
+
+<nav class="flikar">
+  <div class="wrap">
+    <div class="flikrad" role="tablist">
+      <button class="flik" role="tab" aria-selected="true" data-panel="kunskap">Kunskapsbank</button>
+      <button class="flik" role="tab" aria-selected="false" data-panel="quiz">Quiz</button>
+      <button class="flik" role="tab" aria-selected="false" data-panel="facit">Facit</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <!-- ============ KUNSKAPSBANK ============ -->
+    <section class="panel" id="panel-kunskap" role="tabpanel">
+      <h2 class="avsnitt">Kunskapsbank</h2>
+      <p class="underrad">Fem moduler. Tryck på en rubrik för att fälla ut innehållet.</p>
+      <div id="moduler"></div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="panel" id="panel-quiz" role="tabpanel" hidden>
+      <h2 class="avsnitt">Quiz</h2>
+      <p class="underrad">Välj vilka områden du vill träna på. Frågorna blandas varje gång.</p>
+
+      <div id="quiz-start">
+        <div class="valrad" id="kategorival"></div>
+        <button class="knapp" id="startknapp">Starta provet</button>
+      </div>
+
+      <div id="quiz-kor" hidden>
+        <div class="matare">
+          <div class="matare__topp">
+            <span id="matare-text">Fråga 1 av 1</span>
+            <span id="matare-poang">0 rätt</span>
+          </div>
+          <div class="matare__spar"><div class="matare__fyll" id="matare-fyll"></div></div>
+        </div>
+        <div class="kort">
+          <div class="kort__kategori" id="q-kategori"></div>
+          <p class="fraga" id="q-text"></p>
+          <div class="svarslista" id="q-svar"></div>
+          <div class="forklaring" id="q-forklaring" hidden></div>
+          <div class="kortfot">
+            <span class="rakning" id="q-rakning"></span>
+            <button class="knapp knapp--tyst" id="nastaknapp" hidden>Nästa</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-slut" hidden></div>
+    </section>
+
+    <!-- ============ FACIT ============ -->
+    <section class="panel" id="panel-facit" role="tabpanel" hidden>
+      <h2 class="avsnitt">Facit</h2>
+      <p class="underrad">Hela frågebanken med rätt svar och motivering. Bra att läsa igenom kvällen före.</p>
+      <div id="facit"></div>
+    </section>
+
+  </div>
+</main>
+
+<div class="remsa"></div>
+<footer>
+  <div class="wrap">
+    <p>
+      Vägbanan är fristående övningsmaterial och ersätter inte utbildning eller
+      gällande regelverk. Vid tveksamhet gäller alltid Trafikverkets tekniska krav och
+      råd för Arbete på väg (TRVK/TRVR Apv, TDOK 2012:86 m.fl.), Arbetsmiljöverkets
+      föreskrifter samt beställarens kontraktskrav.
+      Kontrollera aktuell version på <a href="https://bransch.trafikverket.se">bransch.trafikverket.se</a>.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   INNEHÅLL
+   ===================================================================== */
+
+const MODULER = [
+  {
+    nr:"01",
+    titel:"Hastighet & säkerhetszoner",
+    html:`
+      <p>Hastigheten är den enskilt viktigaste faktorn för utfallet av en olycka vid ett vägarbete. Sänkt hastighet ger både kortare stoppsträcka och kraftigt minskad skadeenergi vid påkörning.</p>
+
+      <h3>Vem beslutar om hastigheten?</h3>
+      <ul>
+        <li>Trafikverket beslutar grundföreskrifter för 80–120 km/h på statliga vägar.</li>
+        <li>Länsstyrelsen beslutar om ändrad hastighet utanför tättbebyggt område.</li>
+        <li>Kommunen beslutar lokala trafikföreskrifter inom tättbebyggt område och där kommunen är väghållare.</li>
+        <li>Tillfällig hastighetsnedsättning vid vägarbete kräver alltså beslut — den sätts inte upp på eget bevåg.</li>
+      </ul>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">Formel — tvärgående energiupptagande skyddszon</div>
+        <span class="formel">längd = (hastighet ÷ 2) + 10 meter</span>
+        <p>Vid 90 km/h: 90 ÷ 2 + 10 = <b>55 meter</b>. Vid 70 km/h: 45 meter. Vid 50 km/h: 35 meter.</p>
+      </div>
+
+      <h3>Skyddszoner</h3>
+      <ul>
+        <li><b>Tvärgående</b> energiupptagande skyddszon ligger mellan skyddet (t.ex. TMA) och arbetsplatsen. Avståndet mellan skyddet och arbetsplatsen får vara högst 250 meter — men bara om hela sträckan kan överblickas av trafikanterna. Går inte 250 meter att överblicka gäller den faktiskt överblickbara sträckan.</li>
+        <li><b>Längsgående</b> energiupptagande skyddszon ska finnas mellan en skyddsbarriär och arbetsplats eller schakt. Bredden (W-måttet) framgår av barriärens produktblad och monteringsanvisning.</li>
+        <li>I en energiupptagande skyddszon får det inte finnas <b>föremål, upplag eller personer</b>. All personal på arbetsplatsen ska känna till vilka ytor som är skyddszon.</li>
+      </ul>
+
+      <h3>Säkerhetszon</h3>
+      <p>Säkerhetszonen är den fria ytan vid sidan av körbanan. Bredden styrs av vägens hastighet och klass. På låg- och normalklassade vägar med hastighet högst 80 km/h får bredden minskas till 4 meter — men bara efter beställarens godkännande. Det är ett undantag, inte en huvudregel.</p>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">Tumregel</div>
+        <p>En krock i 90 km/h motsvarar ett fall från tionde våningen. Sänkning från 90 till 80 km/h minskar risken att omkomma med cirka 40 procent.</p>
+      </div>
+    `
+  },
+  {
+    nr:"02",
+    titel:"Utmärkning & vägmärken",
+    html:`
+      <p>Utmärkningen ska göra det begripligt för trafikanten var hen ska sakta ner, byta körfält och vara extra uppmärksam. Om utmärkningen upplevs som irrelevant tappar den sin verkan.</p>
+
+      <h3>Grundregler för trovärdig utmärkning</h3>
+      <ul>
+        <li>Skyltningen ska flyttas i takt med att arbetet fortskrider.</li>
+        <li>Skapa inte onödigt långa begränsade sträckor utan pågående verksamhet.</li>
+        <li>Pågår inget arbete ska det inte heller stå mer skyltar än nödvändigt.</li>
+        <li>Varningsmärken ska användas restriktivt — för många urholkar respekten för dem.</li>
+        <li>Är huvudmärket fluorescerande ska även tilläggstavlan vara det.</li>
+      </ul>
+
+      <h3>Avstånd mellan anordningar</h3>
+      <table class="data">
+        <tr><th>Situation</th><th>Största inbördes avstånd</th></tr>
+        <tr><td>Sträcka med mötande trafik</td><td>70 meter</td></tr>
+        <tr><td>Överledning mellan körbanor/körfält</td><td>12 meter</td></tr>
+      </table>
+      <p>Skillnaden är logisk: där trafiken flyttas i sidled behöver ledningen vara tät och entydig, annars uppfattas inte överledningen i tid.</p>
+
+      <h3>Signaler</h3>
+      <ul>
+        <li>Underkanten på trafiksignal respektive stoppsignal ska sitta minst <b>1,7 meter</b> över körbanans nivå.</li>
+        <li>Tillfälliga signaler ska gå att justera manuellt.</li>
+        <li>Gult blinkande sken får bara förekomma vid fel på anläggningen — och felet ska åtgärdas utan dröjsmål.</li>
+      </ul>
+
+      <h3>Oskyddade trafikanter</h3>
+      <p>Tas en hel gång- eller cykelbana i anspråk måste gående och cyklister ledas om på ett trafiksäkert och tillgängligt sätt. Alla trafikantgrupper ska tas om hand — inte bara bilister.</p>
+    `
+  },
+  {
+    nr:"03",
+    titel:"TMA & skyddsfordon",
+    html:`
+      <p><b>TMA</b> står för <i>Truck Mounted Attenuator</i> — ett energiupptagande påkörningsskydd som monteras bak på ett fordon eller dras som efterfordon. Det är det vanligaste tvärgående energiupptagande skyddet.</p>
+
+      <h3>När krävs TMA?</h3>
+      <ul>
+        <li>Vid samtliga intermittenta (rörliga) arbeten på <b>skyddsklassade vägar</b>.</li>
+        <li>Vid intermittenta arbeten på skyddsklassad väg ska TMA användas tvärs vägen.</li>
+        <li>Finns flera arbetsfordon på vägbanan ska TMA vara det första fordonet trafikanten når — i varje körfält och på vägrenen.</li>
+        <li>Överskrider ett intermittent arbete vägmitt ska skyddsfordon finnas i båda riktningarna.</li>
+      </ul>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">Fällan på provet</div>
+        <p>Vid personkorgsarbete ska energiupptagande skydd <b>alltid</b> användas — men fordonet som utför personkorgsarbetet får varken ha eller dra TMA.</p>
+      </div>
+
+      <h3>Fordonet</h3>
+      <ul>
+        <li>Ett arbetsfordon får vara sitt eget skyddsfordon, men ska då vara utrustat som skyddsfordon.</li>
+        <li>TMA-bilen ska ha korrekt fordonsutrustning: ljuspil, reflexer och blixtljus.</li>
+        <li>Under transport fälls skyddet upp och är då inte aktivt. På plats fälls det ned.</li>
+        <li>Ett TMA-släp kan ställas på vägen medan dragbilen används till annat.</li>
+        <li>För att framföra och hantera TMA-fordon krävs behörighet enligt Trafikverkets kompetenskrav.</li>
+      </ul>
+
+      <h3>Godkännande och dokumentation</h3>
+      <ul>
+        <li>Skyddsanordningar ska vara CE-märkta enligt SS-EN 1317 eller särskilt tillåtna av Trafikverket.</li>
+        <li>För temporära skyddsanordningar tillåtna efter 2010-02-12 ska en kopia av tillåtelsebeslutet finnas i fordonet eller på arbetsplatsen.</li>
+        <li>Montage av temporära skyddsanordningar ska utföras av auktoriserad montör, och auktoriseringen ska kunna styrkas med intyg på arbetsplatsen.</li>
+        <li>En tvärgående skyddsanordning med kapacitet 2000/100 får användas på alla vägar.</li>
+      </ul>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">Att känna till</div>
+        <p>Automatiska nödbromssystem i personbilar upptäcker i regel inte TMA-skydd eller vägarbetsanordningar som hinder. Bromsen aktiveras därför oftast inte vid en TMA-påkörning — tekniken ersätter inte korrekt utmärkning.</p>
+      </div>
+    `
+  },
+  {
+    nr:"04",
+    titel:"TA-plan & uppställning",
+    html:`
+      <p>En <b>trafikanordningsplan (TA-plan)</b> är en plan över arbetsplatsens trafikanordningar — vilka skyltar, barriärer och vilken övrig utrustning som finns på platsen och hur trafiken leds förbi. Den ska ses som ett komplement till arbetsmiljöplanen, inte bara som en ritning.</p>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">V3-principen</div>
+        <p><b>VARNA</b> — trafikanten ska i god tid förstå att något avviker.<br>
+           <b>VÄGLED</b> — trafikanten ska förstå exakt var hen ska köra.<br>
+           <b>VÄRNA</b> — vägarbetare, trafikanter och oskyddade trafikanter ska skyddas fysiskt.</p>
+      </div>
+
+      <h3>Varför tre delar?</h3>
+      <p>Principen gör tydligt att utmärkningen har olika syften i olika delar av sträckan förbi arbetsplatsen. Först varnas trafikanten på håll, sedan vägleds hen genom överledning eller körfältsbyte, och närmast arbetet värnas personalen med fysiska skydd. En TA-plan som bara varnar men inte värnar är inte komplett.</p>
+
+      <h3>Uppställning i praktiken</h3>
+      <ul>
+        <li>Etablering och avetablering av arbetsplatsen räknas i sig som arbete och ska skyddas.</li>
+        <li>Ställs ett fordon upp vid en fast arbetsplats för att fungera som avstängning ska det vara utmärkt därefter.</li>
+        <li>Utmärkningen byggs upp i den ordning trafikanten möter den — inte i den ordning som är bekvämast för arbetslaget.</li>
+        <li>Vid avetablering plockas den ned i omvänd ordning, så att skyddet finns kvar tills det inte längre behövs.</li>
+      </ul>
+
+      <h3>Kontroll av arbetsplatsen</h3>
+      <ul>
+        <li>Stämmer uppställningen på plats med TA-planen?</li>
+        <li>Finns TA-plan och nödvändiga intyg tillgängliga på arbetsplatsen?</li>
+        <li>Är skyddszonerna fria från personal, material och upplag?</li>
+        <li>Är hastighetsnedsättningen beslutad och korrekt utmärkt?</li>
+        <li>Är oskyddade trafikanter omhändertagna?</li>
+      </ul>
+    `
+  },
+  {
+    nr:"05",
+    titel:"Kompetenssteg & personlig säkerhet",
+    html:`
+      <p>Trafikverket ställer kompetenskrav på alla som utför arbete på eller vid väg. Kraven är indelade i steg, och rätt steg beror på vilken roll du har på arbetsplatsen.</p>
+
+      <table class="data">
+        <tr><th>Steg</th><th>Riktar sig till</th></tr>
+        <tr><td>1.1</td><td>Allmän grundkompetens för alla som vistas på en vägarbetsplats</td></tr>
+        <tr><td>1.2</td><td>Förare av fordon i väghållningsarbete</td></tr>
+        <tr><td>1.3</td><td>Den som utför vissa typer av väghållningsarbete</td></tr>
+        <tr><td>1.4</td><td>Vakt och lots vid vägarbete</td></tr>
+        <tr><td>2.1</td><td>Fördjupad kompetens, bl.a. förberedande för TMA-fordon</td></tr>
+        <tr><td>2.2</td><td>Utmärkningsansvarig (tidigare nivå 3A/3B)</td></tr>
+      </table>
+      <p>Kontrollera alltid vilket steg din specifika arbetsuppgift och beställarens kontrakt kräver — indelningen har ändrats över tid och äldre nivåbeteckningar förekommer fortfarande i tal.</p>
+
+      <h3>Personlig skyddsutrustning</h3>
+      <ul>
+        <li>Alla på arbetsplatsen ska bära varselkläder för att synas.</li>
+        <li>Hjälm, skyddsskor och vid behov hörsel- och ögonskydd utifrån arbetsuppgiften.</li>
+        <li>Skyddsutrustningen bärs konsekvent under hela arbetspasset — inte bara när någon tittar.</li>
+      </ul>
+
+      <h3>Riskbedömning före start</h3>
+      <ul>
+        <li>Gör en systematisk riskbedömning innan arbetet påbörjas.</li>
+        <li>Identifiera risker från passerande trafik, egna fordon, arbetsutrymme och väderförhållanden.</li>
+        <li>Vid behov ska arbetsområdet hägnas in och spärras av.</li>
+        <li>Säkerhetsbelysning och tydlig kommunikation inom arbetslaget är avgörande.</li>
+      </ul>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">Grundhållning</div>
+        <p>Vid alla vägarbeten ska vägarbetarnas säkerhet värnas och skyddas. Även oskyddade trafikanter ska värnas och skyddas. Ingen del av arbetet är så brådskande att den principen får åsidosättas.</p>
+      </div>
+    `
+  }
+];
+
+const FRAGOR = [
+  // --- Hastighet & skyddszoner ---
+  { k:"Hastighet & skyddszoner", f:"Hur beräknas längden på en tvärgående energiupptagande skyddszon?",
+    a:["Hälften av hastighetsgränsen i meter, plus 10 meter","Hastighetsgränsen delat med tre","Alltid 50 meter oavsett hastighet","Vägbredden gånger två"], r:0,
+    e:"Formeln är (hastighet ÷ 2) + 10 meter. Vid 90 km/h blir zonen 55 meter." },
+
+  { k:"Hastighet & skyddszoner", f:"Vid 70 km/h — hur lång blir den tvärgående energiupptagande skyddszonen?",
+    a:["35 meter","45 meter","55 meter","70 meter"], r:1,
+    e:"70 ÷ 2 + 10 = 45 meter." },
+
+  { k:"Hastighet & skyddszoner", f:"Hur långt får det som mest vara mellan ett tvärgående energiupptagande skydd och vägarbetsplatsen?",
+    a:["100 meter","150 meter","200 meter","250 meter"], r:3,
+    e:"Högst 250 meter, och bara om hela sträckan kan överblickas av trafikanterna. Kan de inte överblicka 250 meter gäller den faktiskt överblickbara sträckan." },
+
+  { k:"Hastighet & skyddszoner", f:"Vad gäller för föremål och personer inne i en energiupptagande skyddszon?",
+    a:["Material får förvaras där, men inte personer","Personal får vistas där med varselväst","Varken föremål, upplag eller personer får finnas där","Endast tillåtet nattetid"], r:2,
+    e:"Zonen ska vara helt fri. All personal ska dessutom känna till vilka ytor på arbetsplatsen som utgör skyddszon." },
+
+  { k:"Hastighet & skyddszoner", f:"Under vilka förutsättningar får säkerhetszonens bredd minskas till 4 meter?",
+    a:["Alltid vid tidspress","På låg- eller normalklassad väg med högst 80 km/h, efter beställarens godkännande","Endast på motorväg","Om arbetet varar kortare än ett dygn"], r:1,
+    e:"Det är ett undantag som kräver både rätt vägklass, hastighet högst 80 km/h och godkännande från beställaren." },
+
+  { k:"Hastighet & skyddszoner", f:"Vem beslutar om grundföreskrifter för hastigheterna 80–120 km/h på statliga vägar?",
+    a:["Kommunen","Länsstyrelsen","Trafikverket","Polismyndigheten"], r:2,
+    e:"Trafikverket beslutar grundföreskrifterna för 80–120 km/h på statligt vägnät. Kommunen beslutar lokala trafikföreskrifter inom tättbebyggt område och där kommunen är väghållare." },
+
+  { k:"Hastighet & skyddszoner", f:"Vad bestämmer bredden på en längsgående energiupptagande skyddszon?",
+    a:["Alltid 2 meter","W-måttet enligt barriärens produktblad och monteringsanvisning","Arbetsledarens bedömning på plats","Antalet körfält"], r:1,
+    e:"Bredden anges av barriärens W-mått (arbetsbredd), som framgår av produktens dokumentation. Barriärer delas in i arbetsbreddsklasser." },
+
+  // --- Utmärkning & vägmärken ---
+  { k:"Utmärkning & vägmärken", f:"Vad är största tillåtna inbördes avstånd mellan anordningar på sträcka med mötande trafik?",
+    a:["12 meter","30 meter","70 meter","120 meter"], r:2,
+    e:"Högst 70 meter mellan anordningarna där mötande trafik förekommer." },
+
+  { k:"Utmärkning & vägmärken", f:"Vad är största tillåtna inbördes avstånd där trafiken leds över från en körbana till en annan?",
+    a:["6 meter","12 meter","25 meter","70 meter"], r:1,
+    e:"Högst 12 meter. Överledningen kräver tätare utmärkning än en rak sträcka med mötande trafik." },
+
+  { k:"Utmärkning & vägmärken", f:"Hur högt över körbanan ska underkanten på en stoppsignal sitta?",
+    a:["Minst 1,2 meter","Minst 1,7 meter","Minst 2,2 meter","Minst 2,8 meter"], r:1,
+    e:"Minst 1,7 meter över körbanans nivå — samma krav gäller trafiksignalens underkant." },
+
+  { k:"Utmärkning & vägmärken", f:"När får gult blinkande sken förekomma i en tillfällig trafiksignal?",
+    a:["Vid låg trafikintensitet","Bara vid fel på anläggningen, som ska åtgärdas utan dröjsmål","Alltid nattetid","När arbetet är pausat"], r:1,
+    e:"Gult blink signalerar fel. Felet ska åtgärdas, inte lämnas kvar som driftläge." },
+
+  { k:"Utmärkning & vägmärken", f:"Vad gäller för tilläggstavlan till ett fluorescerande vägmärke?",
+    a:["Den ska vara vit","Den ska också vara fluorescerande","Den får utelämnas","Den ska vara mindre än halva märkets bredd"], r:1,
+    e:"Utförandet ska vara enhetligt — är huvudmärket fluorescerande ska tilläggstavlan vara det också." },
+
+  { k:"Utmärkning & vägmärken", f:"Varför ska varningsmärken användas restriktivt?",
+    a:["De är dyra att sätta upp","För många urholkar respekten för dem och de tappar sitt syfte","De skymmer sikten","De kräver särskilt tillstånd varje gång"], r:1,
+    e:"Överanvändning gör att förare slutar reagera på märkena där de verkligen behövs." },
+
+  { k:"Utmärkning & vägmärken", f:"Vad ska hända med skyltningen när vägarbetet fortskrider längs sträckan?",
+    a:["Den står kvar tills hela projektet är klart","Den flyttas i takt med arbetet","Den kompletteras med fler märken","Den tas ned nattetid"], r:1,
+    e:"Skyltningen ska flyttas efterhand. Långa begränsade sträckor utan verksamhet gör utmärkningen otrovärdig." },
+
+  { k:"Utmärkning & vägmärken", f:"Vad gäller om ett vägarbete tar en hel gång- och cykelbana i anspråk?",
+    a:["Gående hänvisas till körbanan utan åtgärd","Oskyddade trafikanter ska tas om hand med en trafiksäker och tillgänglig lösning","Inget särskilt krav finns","Endast skyltning om det är vinter"], r:1,
+    e:"Alla trafikantgrupper ska tas om hand. Oskyddade trafikanter får inte glömmas bort i TA-planen." },
+
+  // --- TMA & skyddsfordon ---
+  { k:"TMA & skyddsfordon", f:"Vad betyder förkortningen TMA?",
+    a:["Trafikverkets Materiel för Avstängning","Truck Mounted Attenuator","Temporär Markering Arbetsplats","Trafikanordning Med Anmälan"], r:1,
+    e:"Truck Mounted Attenuator — ett energiupptagande påkörningsskydd monterat på eller draget av ett fordon." },
+
+  { k:"TMA & skyddsfordon", f:"På vilken typ av väg krävs TMA vid samtliga intermittenta arbeten?",
+    a:["Alla vägar utan undantag","Skyddsklassade vägar","Endast kommunala gator","Endast motorväg"], r:1,
+    e:"Kravet gäller skyddsklassade vägar. På sådana vägar ska TMA vid intermittent arbete användas tvärs vägen." },
+
+  { k:"TMA & skyddsfordon", f:"Var i ledet ska TMA-fordonet stå om flera arbetsfordon finns på vägbanan?",
+    a:["Sist, närmast arbetet","Först — det fordon trafikanten når först i varje körfält och på vägrenen","Mitt i ledet","Placeringen är fri"], r:1,
+    e:"TMA ska vara det första fordonet trafikanten når, i varje körfält och på vägrenen. Annars skyddar det ingenting." },
+
+  { k:"TMA & skyddsfordon", f:"Får det fordon som utför ett personkorgsarbete ha eller dra TMA?",
+    a:["Ja, det är ett uttryckligt krav","Nej — energiupptagande skydd ska användas, men fordonet får inte ha eller dra TMA","Bara om korgen är obemannad","Bara på vägar under 50 km/h"], r:1,
+    e:"Energiupptagande skydd ska alltid finnas vid personkorgsarbete, men det får inte sitta på eller dras av det fordon som bär korgen." },
+
+  { k:"TMA & skyddsfordon", f:"Får ett arbetsfordon vara sitt eget skyddsfordon?",
+    a:["Nej, aldrig","Ja, om det är utrustat som skyddsfordon","Bara efter dispens från Länsstyrelsen","Bara vid arbeten kortare än en timme"], r:1,
+    e:"Det är tillåtet, men fordonet ska då uppfylla utrustningskraven för skyddsfordon." },
+
+  { k:"TMA & skyddsfordon", f:"Vad krävs om ett intermittent arbete överskrider vägmitt?",
+    a:["Inget särskilt","Skyddsfordon ska finnas i båda riktningarna","Arbetet får bara ske nattetid","Vägen måste stängas av helt"], r:1,
+    e:"Arbetet exponeras då mot trafik från båda hållen och skyddsfordon behövs i båda riktningarna." },
+
+  { k:"TMA & skyddsfordon", f:"Enligt vilken standard ska skyddsanordningar vara CE-märkta?",
+    a:["SS-EN 1317","ISO 9001","SS-EN 471","EN 13501"], r:0,
+    e:"Skyddsanordningar ska vara CE-märkta enligt SS-EN 1317 eller särskilt tillåtna av Trafikverket." },
+
+  { k:"TMA & skyddsfordon", f:"Var ska kopian av Trafikverkets tillåtelsebeslut för en temporär skyddsanordning finnas?",
+    a:["Hos tillverkaren","På huvudkontoret","I fordonet eller på arbetsplatsen","Endast digitalt hos beställaren"], r:2,
+    e:"För temporära skyddsanordningar tillåtna efter 2010-02-12 ska kopian finnas i fordonet eller på arbetsplatsen och kunna visas upp." },
+
+  { k:"TMA & skyddsfordon", f:"Vem får montera temporära längsgående skyddsanordningar?",
+    a:["Vem som helst i arbetslaget","Auktoriserad montör, med intyg tillgängligt på arbetsplatsen","Endast Trafikverkets egen personal","Endast leverantören"], r:1,
+    e:"Montaget ska utföras av auktoriserad montör och auktoriseringen ska kunna verifieras med intyg på plats." },
+
+  { k:"TMA & skyddsfordon", f:"Vad gäller för automatiska nödbromssystem i förhållande till TMA-skydd?",
+    a:["De detekterar TMA säkert och bromsar i tid","De verkar oftast inte detektera TMA eller vägarbetsanordningar som hinder","De är förbjudna vid vägarbete","De ersätter kravet på utmärkning"], r:1,
+    e:"Olycksutredningar visar att systemen i de flesta fall inte aktiveras vid TMA-påkörning. Tekniken ersätter inte korrekt utmärkning och skydd." },
+
+  // --- TA-plan & uppställning ---
+  { k:"TA-plan & uppställning", f:"Vad står V3-principen för?",
+    a:["Varna, Vägleda, Värna","Varsla, Vänta, Verkställ","Väg, Vägren, Vägmitt","Visa, Verifiera, Vidta"], r:0,
+    e:"Utmärkningen ska varna trafikanten i tid, vägleda hen rätt förbi arbetet och värna både vägarbetare och oskyddade trafikanter." },
+
+  { k:"TA-plan & uppställning", f:"Vad är en trafikanordningsplan en plan över?",
+    a:["Arbetslagets bemanning och skift","Skyltar, barriärer och annan trafikanordnande utrustning på platsen","Vägens beläggningstyp","Projektets kostnader"], r:1,
+    e:"TA-planen visar arbetsplatsens trafikanordningar och hur trafiken leds förbi." },
+
+  { k:"TA-plan & uppställning", f:"Hur bör TA-planen ses i förhållande till arbetsmiljöplanen?",
+    a:["Som en ersättning för den","Som ett komplement till den","De har inget samband","TA-planen ersätter riskbedömningen"], r:1,
+    e:"TA-planen är mer än en ritning över trafikflödet — den är ett komplement till arbetsplatsens arbetsmiljöplan." },
+
+  { k:"TA-plan & uppställning", f:"Hur klassas arbetet med att etablera och avetablera en arbetsplats?",
+    a:["Som förberedelse utanför regelverket","Som arbete som i sig ska skyddas","Som transport","Som administrativt arbete"], r:1,
+    e:"Etablering och avetablering räknas som arbete på vägen och kräver samma skydd som det egentliga arbetsmomentet." },
+
+  { k:"TA-plan & uppställning", f:"Vilken kapacitetsklass på tvärgående skyddsanordning får användas på alla vägar?",
+    a:["1000/50","1500/80","2000/100","2500/120"], r:2,
+    e:"En tvärgående skyddsanordning med kapacitet 2000/100 får användas på samtliga vägar." },
+
+  // --- Kompetens & personlig säkerhet ---
+  { k:"Kompetens & personlig säkerhet", f:"Vilket steg riktar sig till utmärkningsansvarig (tidigare nivå 3A/3B)?",
+    a:["Steg 1.2","Steg 1.4","Steg 2.1","Steg 2.2"], r:3,
+    e:"Steg 2.2 motsvarar det som tidigare kallades nivå 3A/3B utmärkningsansvarig." },
+
+  { k:"Kompetens & personlig säkerhet", f:"Vilket steg är den allmänna grundkompetensen för alla som vistas på en vägarbetsplats?",
+    a:["Steg 1.1","Steg 1.3","Steg 2.1","Steg 2.2"], r:0,
+    e:"Steg 1.1 är den webbaserade allmänna grundkompetensen. Rollspecifika krav läggs sedan ovanpå." },
+
+  { k:"Kompetens & personlig säkerhet", f:"Vad är minimikravet på klädsel för alla som befinner sig på en vägarbetsplats?",
+    a:["Mörka arbetskläder","Varselkläder","Endast hjälm","Inget särskilt krav"], r:1,
+    e:"Alla på arbetsplatsen ska bära varselkläder för att synas — det är utgångspunkten, inte ett tillval." },
+
+  { k:"Kompetens & personlig säkerhet", f:"När ska en systematisk riskbedömning genomföras?",
+    a:["Efter att arbetet påbörjats","Innan arbetet startar","Endast vid olycka","Endast vid arbeten längre än en vecka"], r:1,
+    e:"Riskbedömningen görs före start och ska fånga risker från trafik, fordon, arbetsutrymme och väder." },
+
+  { k:"Kompetens & personlig säkerhet", f:"Vilka ska värnas och skyddas vid ett vägarbete?",
+    a:["Endast vägarbetarna","Endast bilister","Vägarbetare, trafikanter och oskyddade trafikanter","Endast beställarens personal"], r:2,
+    e:"Både vägarbetarnas och trafikanternas säkerhet ska värnas, och oskyddade trafikanter ska särskilt beaktas." }
+];
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+
+// --- Kunskapsbank ---
+const modulHolk = document.getElementById("moduler");
+MODULER.forEach((m,i)=>{
+  const el = document.createElement("div");
+  el.className="modul";
+  el.dataset.open="false";
+  el.innerHTML = `
+    <button class="modul__knapp" aria-expanded="false">
+      <span class="modul__nr">${m.nr}</span>
+      <span class="modul__titel">${m.titel}</span>
+      <span class="modul__pil" aria-hidden="true">›</span>
+    </button>
+    <div class="modul__kropp" hidden>${m.html}</div>`;
+  const knapp = el.querySelector(".modul__knapp");
+  const kropp = el.querySelector(".modul__kropp");
+  knapp.addEventListener("click",()=>{
+    const oppen = el.dataset.open==="true";
+    el.dataset.open = oppen ? "false":"true";
+    knapp.setAttribute("aria-expanded", oppen?"false":"true");
+    kropp.hidden = oppen;
+  });
+  modulHolk.appendChild(el);
+});
+
+// --- Facit ---
+const facitHolk = document.getElementById("facit");
+FRAGOR.forEach((q,i)=>{
+  const el = document.createElement("div");
+  el.className="facitpost";
+  el.innerHTML = `
+    <div class="facitpost__kat">${q.k}</div>
+    <div class="facitpost__f">${i+1}. ${q.f}</div>
+    <div class="facitpost__s">Rätt svar: <b>${q.a[q.r]}</b></div>
+    <div class="facitpost__e">${q.e}</div>`;
+  facitHolk.appendChild(el);
+});
+
+// --- Flikar ---
+const flikar = document.querySelectorAll(".flik");
+flikar.forEach(f=>{
+  f.addEventListener("click",()=>{
+    flikar.forEach(x=>x.setAttribute("aria-selected", x===f ? "true":"false"));
+    document.querySelectorAll(".panel").forEach(p=>{
+      p.hidden = p.id !== "panel-"+f.dataset.panel;
+    });
+    window.scrollTo({top:0});
+  });
+});
+
+/* =====================================================================
+   QUIZ
+   ===================================================================== */
+
+const KATEGORIER = [...new Set(FRAGOR.map(q=>q.k))];
+let valda = new Set(KATEGORIER);
+
+const katHolk = document.getElementById("kategorival");
+KATEGORIER.forEach(k=>{
+  const b = document.createElement("button");
+  b.className="chip";
+  b.type="button";
+  b.textContent=k;
+  b.setAttribute("aria-pressed","true");
+  b.addEventListener("click",()=>{
+    if(valda.has(k)){
+      if(valda.size===1) return;
+      valda.delete(k); b.setAttribute("aria-pressed","false");
+    } else {
+      valda.add(k); b.setAttribute("aria-pressed","true");
+    }
+  });
+  katHolk.appendChild(b);
+});
+
+let prov=[], index=0, poang=0, last=false, missar=[];
+
+const elStart   = document.getElementById("quiz-start");
+const elKor     = document.getElementById("quiz-kor");
+const elSlut    = document.getElementById("quiz-slut");
+const elKat     = document.getElementById("q-kategori");
+const elText    = document.getElementById("q-text");
+const elSvar    = document.getElementById("q-svar");
+const elFork    = document.getElementById("q-forklaring");
+const elNasta   = document.getElementById("nastaknapp");
+const elRakning = document.getElementById("q-rakning");
+const elMText   = document.getElementById("matare-text");
+const elMPoang  = document.getElementById("matare-poang");
+const elMFyll   = document.getElementById("matare-fyll");
+
+function blanda(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+document.getElementById("startknapp").addEventListener("click",()=>{
+  prov = blanda(FRAGOR.filter(q=>valda.has(q.k)));
+  index=0; poang=0; missar=[];
+  elStart.hidden=true; elSlut.hidden=true; elKor.hidden=false;
+  visa();
+});
+
+function visa(){
+  const q = prov[index];
+  last=false;
+  elKat.textContent=q.k;
+  elText.textContent=q.f;
+  elFork.hidden=true;
+  elNasta.hidden=true;
+  elSvar.innerHTML="";
+  const bokstav="ABCD";
+  q.a.forEach((txt,i)=>{
+    const b=document.createElement("button");
+    b.className="svar"; b.type="button";
+    b.innerHTML=`<span class="svar__bokstav">${bokstav[i]}</span><span>${txt}</span>`;
+    b.addEventListener("click",()=>valj(i));
+    elSvar.appendChild(b);
+  });
+  elMText.textContent=`Fråga ${index+1} av ${prov.length}`;
+  elMPoang.textContent=`${poang} rätt`;
+  elMFyll.style.width=`${(index/prov.length)*100}%`;
+  elRakning.textContent=`${prov.length-index-1} frågor kvar`;
+}
+
+function valj(i){
+  if(last) return;
+  last=true;
+  const q=prov[index];
+  const knappar=[...elSvar.children];
+  knappar.forEach((b,j)=>{
+    b.disabled=true;
+    if(j===q.r) b.classList.add("ratt");
+    else if(j===i) b.classList.add("fel");
+  });
+  if(i===q.r){ poang++; }
+  else { missar.push({f:q.f, ratt:q.a[q.r], e:q.e}); }
+  elFork.innerHTML=`<b>${i===q.r?"Rätt":"Fel"}.</b> ${q.e}`;
+  elFork.hidden=false;
+  elMPoang.textContent=`${poang} rätt`;
+  elNasta.hidden=false;
+  elNasta.textContent = index+1>=prov.length ? "Se resultat" : "Nästa";
+  elNasta.focus();
+}
+
+elNasta.addEventListener("click",()=>{
+  if(index+1>=prov.length){ resultat(); return; }
+  index++; visa();
+});
+
+function resultat(){
+  elKor.hidden=true;
+  const procent=Math.round((poang/prov.length)*100);
+  const omdome = procent===100 ? "Fullt hus. Inget att anmärka på."
+    : procent>=80 ? "Godkänt med marginal. Läs igenom det du missade."
+    : procent>=60 ? "Nästan där. Repetera de områden du tappade poäng på."
+    : "Gå tillbaka till kunskapsbanken och kör provet igen.";
+
+  let missHtml="";
+  if(missar.length){
+    missHtml = `<div class="missar"><h3>Att repetera</h3>` +
+      missar.map(m=>`
+        <div class="miss">
+          <div class="miss__f">${m.f}</div>
+          <div class="miss__r">Rätt svar: ${m.ratt}</div>
+          <div class="miss__e">${m.e}</div>
+        </div>`).join("") + `</div>`;
+  }
+
+  elSlut.innerHTML = `
+    <div class="resultat">
+      <div class="resultat__etikett">Resultat</div>
+      <div class="resultat__siffra">${poang}<span>/${prov.length}</span></div>
+      <p>${procent} procent rätt. ${omdome}</p>
+      <button class="knapp" id="omknapp" style="margin-top:22px">Kör om</button>
+    </div>
+    ${missHtml}`;
+  elSlut.hidden=false;
+  document.getElementById("omknapp").addEventListener("click",()=>{
+    elSlut.hidden=true; elStart.hidden=false;
+    window.scrollTo({top:0});
+  });
+  window.scrollTo({top:0});
+}
+</script>
+</body>
+</html>
