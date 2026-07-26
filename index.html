@@ -238,6 +238,39 @@ table.data td:first-child{font-weight:600}
 .facitpost__s b{color:var(--gron)}
 .facitpost__e{font-size:14.5px;color:var(--grå);margin-top:5px}
 
+/* ---- slutprov ---- */
+.provbar{
+  position:sticky;top:53px;z-index:30;background:var(--papper);
+  padding:12px 0 10px;margin-bottom:20px;border-bottom:1px solid var(--linje);
+}
+.provbar__rad{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;margin-bottom:7px;
+}
+.provbar__poang{font-weight:700;color:var(--orange)}
+.delrubrik{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:24px;line-height:1.05;letter-spacing:.01em;
+  margin:36px 0 4px;padding-top:18px;border-top:3px solid var(--asfalt);
+}
+.delrubrik:first-child{margin-top:0}
+.delnot{color:var(--grå);font-size:14.5px;margin-bottom:18px;max-width:62ch}
+.provfraga{
+  background:#fff;border:1px solid var(--linje);
+  padding:20px 20px 18px;margin-bottom:12px;
+}
+.provfraga__topp{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.provfraga__nr{
+  font-family:var(--mono);font-size:12px;color:var(--orange);
+  border:1.5px solid var(--orange);padding:3px 7px;flex-shrink:0;
+}
+.provfraga__f{font-weight:600;font-size:16.5px;line-height:1.4}
+.provfot{margin-top:34px;padding-top:22px;border-top:1px solid var(--linje)}
+@media (max-width:600px){
+  .provbar{top:49px}
+  .delrubrik{font-size:20px}
+}
 footer{background:var(--asfalt);color:#8A8880;font-size:13.5px;padding:26px 0 34px}
 footer a{color:var(--fluor)}
 footer p{max-width:64ch}
@@ -276,6 +309,7 @@ footer p{max-width:64ch}
     <div class="flikrad" role="tablist">
       <button class="flik" role="tab" aria-selected="true" data-panel="kunskap">Kunskapsbank</button>
       <button class="flik" role="tab" aria-selected="false" data-panel="quiz">Quiz</button>
+      <button class="flik" role="tab" aria-selected="false" data-panel="slutprov">Slutprov</button>
       <button class="flik" role="tab" aria-selected="false" data-panel="facit">Facit</button>
     </div>
   </div>
@@ -322,6 +356,30 @@ footer p{max-width:64ch}
       </div>
 
       <div id="quiz-slut" hidden></div>
+    </section>
+
+    <!-- ============ SLUTPROV ============ -->
+    <section class="panel" id="panel-slutprov" role="tabpanel" hidden>
+      <h2 class="avsnitt">Fiktivt slutprov</h2>
+      <p class="underrad">
+        60 egenformulerade fr&aring;gor som t&auml;cker APV steg 1.1, 1.2, 1.3, 1.4 och 2.2.
+        Detta &auml;r ett &ouml;vningsprov &mdash; det inneh&aring;ller inte Trafikverkets verkliga provfr&aring;gor.
+        Svara p&aring; en fr&aring;ga s&aring; f&auml;rgas ditt val direkt gr&ouml;nt eller r&ouml;tt.
+      </p>
+
+      <div class="provbar" id="provbar">
+        <div class="provbar__rad">
+          <span class="provbar__text" id="prov-status">0 av 60 besvarade</span>
+          <span class="provbar__poang" id="prov-poang">0 r&auml;tt</span>
+        </div>
+        <div class="matare__spar"><div class="matare__fyll" id="prov-fyll"></div></div>
+      </div>
+
+      <div id="slutprov"></div>
+
+      <div class="provfot">
+        <button class="knapp knapp--tyst" id="nollstallknapp">Nollst&auml;ll provet</button>
+      </div>
     </section>
 
     <!-- ============ FACIT ============ -->
@@ -876,6 +934,326 @@ function resultat(){
   });
   window.scrollTo({top:0});
 }
+
+/* =====================================================================
+   SLUTPROV — 60 frågor, APV steg 1.1–2.2
+   Fiktivt övningsprov. Inte Trafikverkets verkliga provfrågor.
+   ===================================================================== */
+
+const SLUTPROV = [
+{
+  del:"Del 1 — APV steg 1.1: Allmän grundkompetens",
+  not:"Steg 1.1 behandlar grundläggande säkerhetsregler, hur en säker vägarbetsplats skapas samt sambandet mellan arbetet, trafiksäkerheten och trafikanternas framkomlighet.",
+  fragor:[
+    {f:"Vad är det övergripande syftet med reglerna för arbete på väg?",
+     a:["Att arbetet alltid ska utföras så snabbt som möjligt","Att skapa god arbetsmiljö, trafiksäkerhet och framkomlighet","Att all trafik ska stängas av vid varje vägarbete"],
+     r:1, e:"Regelverket ska främja arbetsmiljö, trafiksäkerhet och framkomlighet."},
+    {f:"För vilket arbete kan APV steg 1.1 normalt vara tillräckligt?",
+     a:["Arbete som endast i mindre omfattning berörs av passerande trafik","Körning av ett fordon utrustat med TMA","Ansvar för arbetsplatsens vägmärken och skyddsanordningar"],
+     r:0, e:"Steg 1.1 kan räcka när arbetet endast i mindre omfattning berörs av passerande trafik."},
+    {f:"Vem bekräftar normalt kompetensen enligt APV steg 1?",
+     a:["Arbetsgivaren genom kompetensintyg","Polismyndigheten","Transportstyrelsen genom körkortet"],
+     r:0, e:"Grundkompetensen bekräftas av arbetsgivaren genom kompetensintyg."},
+    {f:"Vad står V3-principen för?",
+     a:["Varna, vägleda och värna","Vänta, vända och varna","Vägmärken, vägfordon och vägbana"],
+     r:0, e:"V3 betyder varna, vägleda och värna."},
+    {f:"Vilken åtgärd ska enligt arbetsmiljöreglerna övervägas först vid risker från passerande trafik?",
+     a:["Att trafiken leds om så att arbetet inte berörs","Att samtliga arbetstagare använder hjälm","Att en varningslykta sätts upp"],
+     r:0, e:"Omledning ska övervägas först i åtgärdshierarkin."},
+    {f:"Vad ska övervägas i andra hand om trafiken inte kan ledas om?",
+     a:["Att arbetet utförs nattetid","Att trafiken leds förbi på betryggande avstånd","Att arbetstagarna arbetar snabbare"],
+     r:1, e:"Nästa alternativ är passage på betryggande avstånd."},
+    {f:"Vem har arbetsmiljöansvaret för sina arbetstagare?",
+     a:["Arbetsgivaren","Den enskilde trafikanten","Fordonstillverkaren"],
+     r:0, e:"Arbetsgivaren ansvarar för sina arbetstagares arbetsmiljö."},
+    {f:"Du upptäcker en allvarlig risk som inte behandlats i arbetsberedningen. Vad ska du göra?",
+     a:["Fortsätta och rapportera risken efter arbetspasset","Avbryta det riskfyllda momentet och underrätta ansvarig","Själv ändra hela trafikanordningen"],
+     r:1, e:"Ett allvarligt riskmoment ska avbrytas och ansvarig kontaktas."},
+    {f:"När ska varselkläder med reflexer användas?",
+     a:["Endast under mörker","När arbetsplatsen inte är effektivt skild från passerande trafik","Endast av den utmärkningsansvarige"],
+     r:1, e:"Varselkläder krävs när trafiken inte är effektivt avskild."},
+    {f:"Vad är rätt agerande om trafikanterna ofta missförstår utmärkningen?",
+     a:["Utgå från att trafikanterna själva ansvarar för problemet","Kontrollera och förbättra utmärkningens tydlighet","Ta bort varningsmärkena"],
+     r:1, e:"Otydlig utmärkning ska kontrolleras och förbättras."}
+  ]
+},
+{
+  del:"Del 2 — APV steg 1.2: Fordonsförare",
+  not:"Steg 1.2 omfattar förare av väghållningsfordon, fordon för planering och projektering samt vissa transporttjänster.",
+  fragor:[
+    {f:"Vilken person omfattas typiskt av APV steg 1.2?",
+     a:["En person som endast arbetar inne på ett avstängt kontor","En förare som transporterar grus till eller inom ett vägarbete","En trafikant som passerar arbetsplatsen"],
+     r:1, e:"Transport av material inom väghållningsarbete omfattas typiskt av steg 1.2."},
+    {f:"Vilken kompetens krävs normalt för att köra ett fordon utrustat med TMA i ett Trafikverksuppdrag?",
+     a:["Endast vanligt körkort","Endast APV steg 1.1","APV steg 2.1 samt nödvändig grundkompetens"],
+     r:2, e:"Förare av TMA-fordon ska vara certifierade enligt steg 2.1."},
+    {f:"Vad krävs normalt av en förare som utför intermittent arbete på en skyddsklassad väg?",
+     a:["APV steg 1.1","Certifiering enligt APV steg 2.1","APV steg 3.0"],
+     r:1, e:"Intermittent arbete på skyddsklassad väg omfattas av steg 2.1."},
+    {f:"När ska ett väghållningsfordons varningslykta användas?",
+     a:["När fordonet eller arbetet innebär en fara eller ett hinder som trafiken behöver varnas för","Under all körning, även privat","Endast när fordonet står parkerat på en depå"],
+     r:0, e:"Varningslyktan varnar för fara eller hinder som orsakas av fordonet eller arbetet."},
+    {f:"Hur ska fordonsmonterade vägmärken placeras?",
+     a:["Så att de skymmer registreringsskylt och baklyktor","Så att obligatorisk fordonsbelysning och körriktningsvisare inte skyms","Placeringen saknar betydelse om varningslyktan används"],
+     r:1, e:"Fordonsmonterade märken får inte skymma obligatorisk utrustning."},
+    {f:"Vad ska föraren kontrollera innan fordonet kör från arbetsplatsen?",
+     a:["Att utrustning, last och tillfälliga anordningar är säkrade","Att alla vägmärken lämnas synliga på fordonet","Att varningslyktan är tänd även vid vanlig hemtransport"],
+     r:0, e:"Lös utrustning och last ska säkras."},
+    {f:"Hur bör backning hanteras när föraren har begränsad sikt?",
+     a:["Genom att backa snabbt så att momentet blir kort","Genom lämpliga tekniska och organisatoriska åtgärder, exempelvis medhjälpare","Genom att använda signalhornet kontinuerligt"],
+     r:1, e:"Backning ska riskreduceras genom lämpliga hjälpmedel och rutiner."},
+    {f:"Vad gäller när ett väghållningsfordon får avvika från vissa trafikregler?",
+     a:["Föraren får alltid köra på valfritt sätt","Avvikelsen får endast ske när arbetet kräver det och med särskild försiktighet","Övriga trafikanter har alltid väjningsplikt"],
+     r:1, e:"Undantag får inte användas mer än arbetet kräver och fritar inte från försiktighet."},
+    {f:"Hur ska en förare köra genom en etablerad vägarbetsplats?",
+     a:["Enligt fastställd färdväg och givna instruktioner","Genom den kortaste vägen oavsett avspärrningar","I arbetsområdet för att undvika köbildning"],
+     r:0, e:"Fastställda färdvägar och instruktioner ska följas."},
+    {f:"Var bör ett servicefordon stannas?",
+     a:["I en skymd kurva","Mitt i ett öppet körfält utan utmärkning","På en så säker och synlig plats som möjligt utan att skapa onödig risk"],
+     r:2, e:"Fordonet ska placeras så att det inte skapar onödig risk."},
+    {f:"Vad ska föraren göra om viktig varningsutrustning slutar fungera under arbetet?",
+     a:["Fortsätta tills arbetspasset är slut","Avbryta eller flytta fordonet till säker plats och åtgärda bristen","Höja hastigheten så att fordonet snabbare lämnar området"],
+     r:1, e:"Säkerhetskritisk utrustning ska åtgärdas innan arbetet fortsätter."},
+    {f:"Vad är viktigast när föraren använder kommunikationsutrustning?",
+     a:["Att kommunikationen inte tar uppmärksamheten från körningen","Att varje samtal genomförs så snabbt som möjligt","Att mobilen hålls synlig i handen"],
+     r:0, e:"Föraren måste behålla full uppmärksamhet på körningen."}
+  ]
+},
+{
+  del:"Del 3 — APV steg 1.3: Vägarbetare",
+  not:"Steg 1.3 gäller den som utför vägarbete på körbanan eller i tillhörande innerslänt där passerande trafik förekommer, och som ska kunna ta emot instruktioner från en person med steg 2-kompetens.",
+  fragor:[
+    {f:"Vilket arbete omfattas typiskt av APV steg 1.3?",
+     a:["Montering av vägräcke intill passerande trafik","Administrativt arbete på ett kontor","Privat tvätt av en personbil"],
+     r:0, e:"Montering av vägräcke intill trafik är ett typiskt steg 1.3-arbete."},
+    {f:"Vad ska ske innan ett riskfyllt arbetsmoment påbörjas?",
+     a:["Arbetstagaren ska förstå arbetsberedningen, riskerna och skyddsåtgärderna","Samtliga skyddsanordningar ska flyttas undan","Arbetstagaren ska själv besluta om ny hastighetsbegränsning"],
+     r:0, e:"Risker och skyddsåtgärder ska vara förstådda före arbetets början."},
+    {f:"Från vem ska vägarbetaren kunna ta emot arbetsplatsens säkerhetsinstruktioner?",
+     a:["En person med relevant steg 2-kompetens","Vilken förbipasserande trafikant som helst","Enbart fordonets ägare"],
+     r:0, e:"En person med relevant steg 2-kompetens förmedlar arbetsplatsens instruktioner."},
+    {f:"Ett vägmärke har blåst omkull och skapar en omedelbar risk. Vad är lämpligast?",
+     a:["Ignorera märket eftersom någon annan ansvarar för det","Säkra situationen inom den egna kompetensen och omedelbart underrätta ansvarig","Flytta samtliga märken utan att meddela någon"],
+     r:1, e:"Den omedelbara faran ska hanteras och ansvarig informeras."},
+    {f:"Hur ska en buffert- eller skyddszon behandlas?",
+     a:["Den ska normalt hållas fri från personal, material och fordon","Den är lämplig för materialupplag","Den bör användas som parkeringsplats"],
+     r:0, e:"Buffert- och skyddszoner ska hållas fria."},
+    {f:"Räcker normalt enbart APV steg 1.1 för att lägga kantsten på en trafikerad vägbana?",
+     a:["Ja","Nej, arbetet omfattas normalt även av steg 1.3","Ja, om arbetstagaren bär hjälm"],
+     r:1, e:"Arbete på eller intill trafikerad vägbana kräver normalt steg 1.3."},
+    {f:"Vad gäller för gående och cyklister vid en vägarbetsplats?",
+     a:["De behöver inte beaktas","De ska ges en säker, tydlig och så långt möjligt tillgänglig passage","De ska alltid hänvisas ut i körbanan"],
+     r:1, e:"Även gående och cyklister ska kunna passera säkert."},
+    {f:"Vad kan krävas om buller eller dålig sikt försvårar kommunikationen?",
+     a:["Ytterligare tekniska eller organisatoriska säkerhetsåtgärder","Att arbetstagarna tar av sig hörselskyddet","Att alla instruktioner lämnas efter avslutat arbete"],
+     r:0, e:"Säker kommunikation kan kräva extra tekniska eller organisatoriska åtgärder."},
+    {f:"När får arbete normalt påbörjas i ett område som berörs av trafik?",
+     a:["När nödvändig utmärkning och skyddsanordningar är etablerade och kontrollerade","Innan skyddsanordningarna har levererats","Så snart första arbetsfordonet anlänt"],
+     r:0, e:"Utmärkning och skydd ska finnas och vara kontrollerade före arbetsstart."},
+    {f:"Ett fordon kör in i arbetsområdet på ett riskfyllt sätt. Vad ska vägarbetaren göra?",
+     a:["Försöka stoppa fordonet genom att ställa sig framför det","Söka säker plats, varna arbetslaget och följa incidentrutinen","Fortsätta arbeta utan att reagera"],
+     r:1, e:"Personalen ska sätta sig i säkerhet och varna arbetslaget."}
+  ]
+},
+{
+  del:"Del 4 — APV steg 1.4: Vakt och lots",
+  not:"Steg 1.4 omfattar trafikdirigering med vakt, bom, lots, vägmärken och trafiksignaler — inklusive positionering, varselklädsel, prioriterade fordon, väntetider och otillåten genomkörning.",
+  fragor:[
+    {f:"Vilken är vaktens huvudsakliga uppgift?",
+     a:["Att dirigera trafiken på ett tydligt och säkert sätt","Att reparera arbetsmaskiner","Att besluta om permanenta trafikföreskrifter"],
+     r:0, e:"Vakten ska dirigera trafiken tydligt och säkert."},
+    {f:"Vad ska finnas i varje aktivt arbetande vaktlag?",
+     a:["Minst en person som ansvarar för att vakter och lotsar följer kraven och som är certifierad enligt steg 2.2","Minst två poliser","En förare med taxiförarlegitimation"],
+     r:0, e:"Minst en person i det aktiva vaktlaget ska vara certifierad enligt steg 2.2."},
+    {f:"Hur ska vaktens position väljas?",
+     a:["Vakten ska vara tydligt synlig och ha ett säkert utrymme samt reträttmöjlighet","Vakten ska stå dold bakom ett arbetsfordon","Vakten ska alltid stå mitt i det öppna körfältet"],
+     r:0, e:"Vakten behöver synlighet, säker position och reträttmöjlighet."},
+    {f:"Vad ska ske om kommunikationen mellan två vakter upphör?",
+     a:["Trafik ska fortsätta släppas fram i båda riktningarna","Ny trafik ska hållas tillbaka tills säker kommunikation återställts","Vakterna ska gissa när sträckan är fri"],
+     r:1, e:"Trafik får inte släppas fram utan säker kommunikation."},
+    {f:"När får en lots normalt börja leda en fordonskolonn genom arbetsområdet?",
+     a:["När mötande trafik är stoppad och sträckan har bekräftats vara fri","Så snart det första fordonet tutar","När kön bakom lotsen blivit tillräckligt lång"],
+     r:0, e:"Lotsning får börja först när sträckan är säkrad."},
+    {f:"Hur ska ett utryckningsfordon hanteras?",
+     a:["Enligt den planerade rutinen och genom säker samordning mellan vakter, lots och arbetsplats","Genom att vakten lämnar platsen utan att meddela någon","Genom att alltid släppa fram fordonet mot mötande trafik"],
+     r:0, e:"Prioriterade fordon ska hanteras genom planerad och säker samordning."},
+    {f:"Vad ska vakten göra vid en otillåten genomkörning?",
+     a:["Omedelbart varna arbetslaget och övriga vakter samt följa fastställd rutin","Springa efter fordonet","Släppa fram trafik från motsatt håll"],
+     r:0, e:"En otillåten genomkörning kräver omedelbar varning till arbetsområdet."},
+    {f:"Hur ska väntetiderna för trafikanterna hanteras?",
+     a:["De ska följas upp och begränsas enligt gällande krav och arbetsberedning","De saknar betydelse","De får alltid vara obegränsade"],
+     r:0, e:"Väntetider ska övervakas och begränsas."},
+    {f:"Vad är olämpligt under aktiv vakttjänst?",
+     a:["Att observera trafiken","Att använda mobiltelefonen för privata ärenden","Att kommunicera med den andra vakten"],
+     r:1, e:"Privata mobilärenden stör vaktens uppmärksamhet."},
+    {f:"Vad gäller beträffande vaktens klädsel?",
+     a:["Vakten ska bära föreskrivna varselkläder med reflexer","Vanliga mörka arbetskläder är alltid tillräckliga","Varselkläder krävs endast vintertid"],
+     r:0, e:"Vakt ska bära föreskrivna varselkläder med reflexer."}
+  ]
+},
+{
+  del:"Del 5 — APV steg 2.2: Utmärkning, kontroll och trafikdirigering",
+  not:"Steg 2.2 omfattar rollen som utmärkningsansvarig, arbetsberedningar, trafikdirigering, fordon, skyddsanordningar, buffertzoner och vägmärken — bland annat A20, X2, X5, fordonsutmärkning, tillfälliga vägmarkeringar och skyddsanordningars kapacitetsklasser.",
+  fragor:[
+    {f:"Vilket ansvar hör till APV steg 2.2?",
+     a:["Att ansvara för arbetsplatsens utmärkning och dagliga kontroll","Att utfärda körkort","Att besluta om fordonsskatt"],
+     r:0, e:"Steg 2.2 omfattar ansvar för utmärkning och kontroll."},
+    {f:"Hur tillgänglig ska den ansvarige enligt steg 2.2 vara för arbetsplatsen?",
+     a:["Endast vid etableringen","Kontinuerligt","Endast vid myndighetskontroll"],
+     r:1, e:"Personen ska vara kontinuerligt tillgänglig för arbetsplatsen."},
+    {f:"Hur länge gäller normalt en certifiering enligt APV steg 2.2?",
+     a:["Ett år","Fyra år","Tio år"],
+     r:1, e:"Certifieringen gäller i fyra år."},
+    {f:"När bör trafik- och skyddsanordningarna kontrolleras?",
+     a:["Endast den första dagen","Regelbundet samt efter förändringar, påkörning, kraftigt väder eller andra händelser","Endast när en trafikant klagar"],
+     r:1, e:"Kontroller ska ske regelbundet och när förutsättningarna förändras."},
+    {f:"Vad ska göras om den planerade utmärkningen inte fungerar säkert på platsen?",
+     a:["Kraven kan frångås fritt av den enskilde arbetstagaren","Situationen ska riskbedömas och hanteras genom behörig besluts- eller dispensordning","Alla vägmärken ska tas bort"],
+     r:1, e:"Avvikelser kräver riskbedömning och behörigt beslut eller godkänd dispens."},
+    {f:"Vad betyder vägmärke A20?",
+     a:["Varning för vägarbete","Förbud mot omkörning","Motorväg upphör"],
+     r:0, e:"A20 betyder varning för vägarbete."},
+    {f:"Vad anger vägmärke C31?",
+     a:["Rekommenderad lägre hastighet","Högsta tillåtna hastighet","Minsta tillåtna hastighet"],
+     r:1, e:"C31 anger högsta tillåtna hastighet."},
+    {f:"Vad anger vägmärke D2?",
+     a:["Påbjuden körbana och på vilken sida ett hinder ska passeras","Väjningsplikt mot mötande trafik","Förbud mot trafik med fordon"],
+     r:0, e:"D2 visar på vilken sida av ett hinder trafiken ska passera."},
+    {f:"Vad betyder vägmärke F25?",
+     a:["Körfält upphör","Körfält avstängt","Tillfällig omledningsväg"],
+     r:0, e:"F25 betyder att körfält upphör."},
+    {f:"Vad betyder vägmärke F26?",
+     a:["Körfält upphör längre fram","Körfält avstängt","Förbud mot infart"],
+     r:1, e:"F26 visar att ett körfält är avstängt."},
+    {f:"Vad anger anordning X2?",
+     a:["Markeringsskärm för hinder som visar att framkomligheten är inskränkt","Slut på vägarbete","Gångfartsområde"],
+     r:0, e:"X2 markerar hinder eller inskränkt framkomlighet."},
+    {f:"Vad används X3 främst för?",
+     a:["Markering av sidohinder, farthinder eller liknande","Angivande av högsta tillåtna hastighet","Angivande av omledningsmål"],
+     r:0, e:"X3 används vid sidohinder, farthinder och liknande."},
+    {f:"Vad visar X5?",
+     a:["En gul ljuspil som vägleder trafiken förbi ett hinder","Ett krav att stanna vid tull","Ett övergångsställe"],
+     r:0, e:"X5 är gul ljuspil eller gula ljuspilar."},
+    {f:"Hur ska tillfälliga och permanenta vägmarkeringar hanteras?",
+     a:["De får ge motstridiga anvisningar om vägmärken finns","Trafikanten ska få en entydig och sammanhängande vägledning","Permanenta markeringar gäller aldrig vid vägarbete"],
+     r:1, e:"Markeringar och vägmärken ska ge en entydig körlinje."},
+    {f:"Vad är ett viktigt syfte med en buffertzon?",
+     a:["Att skapa ett fritt säkerhetsutrymme mellan trafiken eller skyddsanordningen och arbetsplatsen","Att ge plats för personalens privata fordon","Att användas som upplag för rör och sten"],
+     r:0, e:"Buffertzonen ska utgöra ett fritt säkerhetsutrymme."},
+    {f:"Vad gäller när en längsgående barriär eller annan skyddsanordning används?",
+     a:["Den får monteras på valfritt sätt","Den ska ha lämplig kapacitetsklass och monteras enligt tillåtelsebeslut och anvisningar","Den behöver inte kontrolleras efter påkörning"],
+     r:1, e:"Skyddsanordningar ska vara rätt dimensionerade och korrekt monterade."},
+    {f:"Vad är en TMA-anordnings huvudsakliga funktion?",
+     a:["Att mäta trafikflödet","Att ta upp energi vid en påkörning och minska skadeverkningarna","Att automatiskt ändra hastighetsgränsen"],
+     r:1, e:"TMA tar upp rörelseenergi och begränsar konsekvenserna av en påkörning."},
+    {f:"Vid kontroll upptäcks en brist som innebär omedelbar och allvarlig fara. Vad ska göras?",
+     a:["Arbetet fortsätter tills nästa planerade kontroll","Den berörda verksamheten stoppas eller säkras och bristen åtgärdas innan arbetet återupptas","Bristen dokumenteras men behöver inte åtgärdas"],
+     r:1, e:"En omedelbar allvarlig risk måste undanröjas innan arbetet fortsätter."}
+  ]
+}
+];
+
+/* --- rendering av slutprovet --- */
+const provHolk = document.getElementById("slutprov");
+const provStatus = document.getElementById("prov-status");
+const provPoang = document.getElementById("prov-poang");
+const provFyll = document.getElementById("prov-fyll");
+
+const TOTALT = SLUTPROV.reduce((s,d)=>s+d.fragor.length,0);
+let besvarade = 0, provPoangTal = 0;
+
+function uppdateraProvbar(){
+  provStatus.textContent = `${besvarade} av ${TOTALT} besvarade`;
+  provPoang.textContent = `${provPoangTal} rätt`;
+  provFyll.style.width = `${(besvarade/TOTALT)*100}%`;
+}
+
+function byggSlutprov(){
+  provHolk.innerHTML = "";
+  besvarade = 0; provPoangTal = 0;
+  uppdateraProvbar();
+
+  let nr = 0;
+  SLUTPROV.forEach(del=>{
+    const rub = document.createElement("h3");
+    rub.className = "delrubrik";
+    rub.textContent = del.del;
+    provHolk.appendChild(rub);
+
+    const not = document.createElement("p");
+    not.className = "delnot";
+    not.textContent = del.not;
+    provHolk.appendChild(not);
+
+    del.fragor.forEach(q=>{
+      nr++;
+      const box = document.createElement("div");
+      box.className = "provfraga";
+      box.dataset.last = "false";
+
+      const topp = document.createElement("div");
+      topp.className = "provfraga__topp";
+      topp.innerHTML = `<span class="provfraga__nr">${nr}</span><span class="provfraga__f"></span>`;
+      topp.querySelector(".provfraga__f").textContent = q.f;
+      box.appendChild(topp);
+
+      const lista = document.createElement("div");
+      lista.className = "svarslista";
+      const bokstav = "ABC";
+      // Slumpa ordningen på alternativen. "ordning" mappar visad position -> originalindex.
+      const ordning = blanda(q.a.map((_,i)=>i));
+      ordning.forEach((orig,pos)=>{
+        const b = document.createElement("button");
+        b.className = "svar";
+        b.type = "button";
+        const bs = document.createElement("span");
+        bs.className = "svar__bokstav";
+        bs.textContent = bokstav[pos];
+        const tx = document.createElement("span");
+        tx.textContent = q.a[orig];
+        b.appendChild(bs); b.appendChild(tx);
+        b.addEventListener("click", ()=>svaraProv(box, lista, q, orig, ordning));
+        lista.appendChild(b);
+      });
+      box.appendChild(lista);
+
+      const fork = document.createElement("div");
+      fork.className = "forklaring";
+      fork.hidden = true;
+      box.appendChild(fork);
+
+      provHolk.appendChild(box);
+    });
+  });
+}
+
+function svaraProv(box, lista, q, vald, ordning){
+  if(box.dataset.last === "true") return;
+  box.dataset.last = "true";
+
+  const knappar = [...lista.children];
+  knappar.forEach((b,pos)=>{
+    b.disabled = true;
+    if(ordning[pos] === q.r) b.classList.add("ratt");
+    else if(ordning[pos] === vald) b.classList.add("fel");
+  });
+
+  besvarade++;
+  if(vald === q.r) provPoangTal++;
+  uppdateraProvbar();
+
+  const fork = box.querySelector(".forklaring");
+  fork.innerHTML = `<b>${vald === q.r ? "Rätt" : "Fel"}.</b> `;
+  fork.appendChild(document.createTextNode(q.e));
+  fork.hidden = false;
+}
+
+byggSlutprov();
+document.getElementById("nollstallknapp").addEventListener("click", ()=>{
+  byggSlutprov();
+  window.scrollTo({top:0});
+});
+
 </script>
 </body>
 </html>
