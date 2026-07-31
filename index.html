@@ -238,6 +238,30 @@ table.data td:first-child{font-weight:600}
 .facitpost__s b{color:var(--gron)}
 .facitpost__e{font-size:14.5px;color:var(--grå);margin-top:5px}
 
+/* ---- diagram ---- */
+.diagram{
+  background:#fff;border:1px solid var(--linje);
+  padding:16px 14px 10px;margin:18px 0;
+}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram figcaption{
+  font-size:13.5px;color:var(--grå);margin-top:10px;line-height:1.45;
+}
+/* ---- kallor ---- */
+.kallor{margin-top:40px;padding-top:26px;border-top:3px solid var(--asfalt)}
+.kalla{
+  display:block;background:#fff;border:1px solid var(--linje);
+  border-left:4px solid var(--orange);
+  padding:15px 17px;margin-bottom:10px;text-decoration:none;color:var(--asfalt);
+}
+.kalla:hover{border-left-color:var(--asfalt);background:#FAF8F1}
+.kalla__t{
+  font-family:var(--display);font-size:20px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.01em;line-height:1.1;
+}
+.kalla__d{font-size:14px;color:var(--grå);margin-top:4px}
+.kalla__u{font-family:var(--mono);font-size:11.5px;color:var(--orange);margin-top:6px;word-break:break-all}
+
 /* ---- slutprov ---- */
 .provbar{
   position:sticky;top:53px;z-index:30;background:var(--papper);
@@ -323,6 +347,44 @@ footer p{max-width:64ch}
       <h2 class="avsnitt">Kunskapsbank</h2>
       <p class="underrad">Fem moduler. Tryck på en rubrik för att fälla ut innehållet.</p>
       <div id="moduler"></div>
+
+      <div class="kallor">
+        <h2 class="avsnitt">Källor &amp; läs vidare</h2>
+        <p class="underrad">
+          Primärkällorna öppnas i ny flik. Vid tveksamhet gäller alltid dokumenten nedan
+          före den här sammanfattningen.
+        </p>
+
+        <a class="kalla" href="https://trafikverket.diva-portal.org/smash/record.jsf?pid=diva2:1530525" target="_blank" rel="noopener">
+          <span class="kalla__t">Arbeta med väghållningsfordon</span>
+          <span class="kalla__d">Trafikverkets häfte om att varna, vägleda och värna vid arbete med väghållningsfordon. Utgåva 3, maj 2022. Grunden för modul 06 och Del 6 i slutprovet.</span>
+          <span class="kalla__u">trafikverket.diva-portal.org · diva2:1530525</span>
+        </a>
+
+        <a class="kalla" href="https://bransch.trafikverket.se/for-dig-i-branschen/Arbetsmiljo-och-sakerhet/Arbete-pa-vag/Skyddsanordningar-och-annan-sakerhet/" target="_blank" rel="noopener">
+          <span class="kalla__t">Skyddsanordningar och annan säkerhet</span>
+          <span class="kalla__d">Trafikverkets branschsida om varselkläder, varningslyktor, fordonsutmärkning, TMA, räcken och barriärer.</span>
+          <span class="kalla__u">bransch.trafikverket.se</span>
+        </a>
+
+        <a class="kalla" href="https://bransch.trafikverket.se/for-dig-i-branschen/Arbetsmiljo-och-sakerhet/Arbete-pa-vag/" target="_blank" rel="noopener">
+          <span class="kalla__t">Arbete på väg — TRVK/TRVR Apv och kompetenskrav</span>
+          <span class="kalla__d">Ingångssida för Trafikverkets tekniska krav och råd samt de aktuella kompetensstegen.</span>
+          <span class="kalla__u">bransch.trafikverket.se</span>
+        </a>
+
+        <a class="kalla" href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/trafikforordning-19981276_sfs-1998-1276/" target="_blank" rel="noopener">
+          <span class="kalla__t">Trafikförordningen (1998:1276), 12 kap.</span>
+          <span class="kalla__d">Bestämmelser för väghållningsarbete — vilka trafikregler som får frangås och under vilka villkor.</span>
+          <span class="kalla__u">riksdagen.se</span>
+        </a>
+
+        <a class="kalla" href="https://www.av.se/" target="_blank" rel="noopener">
+          <span class="kalla__t">Arbetsmiljöverket</span>
+          <span class="kalla__d">Föreskrifter om arbetsmiljö, riskbedömning och åtgärdshierarki vid arbete i trafikmiljö.</span>
+          <span class="kalla__u">av.se</span>
+        </a>
+      </div>
     </section>
 
     <!-- ============ QUIZ ============ -->
@@ -362,7 +424,7 @@ footer p{max-width:64ch}
     <section class="panel" id="panel-slutprov" role="tabpanel" hidden>
       <h2 class="avsnitt">Fiktivt slutprov</h2>
       <p class="underrad">
-        60 egenformulerade fr&aring;gor som t&auml;cker APV steg 1.1, 1.2, 1.3, 1.4 och 2.2.
+        82 egenformulerade fr&aring;gor som t&auml;cker APV steg 1.1, 1.2, 1.3, 1.4 och 2.2 samt arbete med v&auml;gh&aring;llningsfordon.
         Detta &auml;r ett &ouml;vningsprov &mdash; det inneh&aring;ller inte Trafikverkets verkliga provfr&aring;gor.
         Svara p&aring; en fr&aring;ga s&aring; f&auml;rgas ditt val direkt gr&ouml;nt eller r&ouml;tt.
       </p>
@@ -400,7 +462,7 @@ footer p{max-width:64ch}
       gällande regelverk. Vid tveksamhet gäller alltid Trafikverkets tekniska krav och
       råd för Arbete på väg (TRVK/TRVR Apv, TDOK 2012:86 m.fl.), Arbetsmiljöverkets
       föreskrifter samt beställarens kontraktskrav.
-      Kontrollera aktuell version på <a href="https://bransch.trafikverket.se">bransch.trafikverket.se</a>.
+      Kontrollera aktuell version på <a href="https://bransch.trafikverket.se">bransch.trafikverket.se</a>. Innehållet är skrivet i egna ord utifrån de källor som länkas under Kunskapsbank → Källor.
     </p>
   </div>
 </footer>
@@ -594,6 +656,222 @@ const MODULER = [
         <p>Vid alla vägarbeten ska vägarbetarnas säkerhet värnas och skyddas. Även oskyddade trafikanter ska värnas och skyddas. Ingen del av arbetet är så brådskande att den principen får åsidosättas.</p>
       </div>
     `
+  },
+  {
+    nr:"06",
+    titel:"Väghållningsfordon & fordonsutmärkning",
+    html:`
+      <p>Den gemensamma benämningen för fordon som används vid vägarbeten är <b>väghållningsfordon</b>. Bärgning av fordon räknas också hit. Grundkravet för att ett fordon ska få användas i väghållningsarbete är att det har en godkänd varningslykta.</p>
+
+      <h3>Varningslyktan</h3>
+      <ul>
+        <li>Ska vara godkänd och synlig från alla håll.</li>
+        <li>En kontrollampa med orange sken ska visa från förarplatsen att lyktan är tänd.</li>
+        <li>Tekniska krav: färg C gul 1, klass ECE R65, kategori T alternativt X.</li>
+        <li>Lyktan varnar när du ställer upp fordonet eller kör så att det kan utgöra hinder eller fara.</li>
+      </ul>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Varningslyktans synlighet: 20 meter bort ska den synas för en person på 1,2 meters höjd">
+          <line x1="20" y1="175" x2="620" y2="175" stroke="#16181A" stroke-width="2"/>
+          <rect x="34" y="92" width="96" height="72" fill="none" stroke="#16181A" stroke-width="2"/>
+          <rect x="34" y="112" width="96" height="16" fill="#D6D0C0"/>
+          <rect x="52" y="80" width="18" height="12" fill="#E8631C"/>
+          <rect x="94" y="80" width="18" height="12" fill="#E8631C"/>
+          <g stroke="#E8631C" stroke-width="2" stroke-linecap="round">
+            <line x1="61" y1="74" x2="61" y2="66"/><line x1="49" y1="78" x2="43" y2="72"/><line x1="73" y1="78" x2="79" y2="72"/>
+            <line x1="103" y1="74" x2="103" y2="66"/><line x1="91" y1="78" x2="85" y2="72"/><line x1="115" y1="78" x2="121" y2="72"/>
+          </g>
+          <circle cx="52" cy="164" r="11" fill="#16181A"/><circle cx="112" cy="164" r="11" fill="#16181A"/>
+          <line x1="120" y1="86" x2="556" y2="140" stroke="#2F6B4F" stroke-width="1.5" stroke-dasharray="7 5"/>
+          <rect x="552" y="128" width="12" height="47" fill="#16181A"/>
+          <circle cx="558" cy="120" r="8" fill="#16181A"/>
+          <line x1="586" y1="112" x2="586" y2="175" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="580" y1="112" x2="592" y2="112" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="580" y1="175" x2="592" y2="175" stroke="#2F6B4F" stroke-width="1.5"/>
+          <text x="598" y="148" font-family="monospace" font-size="15" fill="#2F6B4F">1,2 m</text>
+          <line x1="82" y1="196" x2="558" y2="196" stroke="#16181A" stroke-width="1.5"/>
+          <line x1="82" y1="190" x2="82" y2="202" stroke="#16181A" stroke-width="1.5"/>
+          <line x1="558" y1="190" x2="558" y2="202" stroke="#16181A" stroke-width="1.5"/>
+          <rect x="285" y="185" width="70" height="22" fill="#F2EFE6"/>
+          <text x="292" y="202" font-family="monospace" font-size="16" fill="#16181A">20 m</text>
+        </svg>
+        <figcaption>Varningslyktan ska vara synlig för en trafikant på 1,2 meters ögonhöjd på 20 meters avstånd.</figcaption>
+      </figure>
+
+      <h3>Fordonskrav utöver författningskraven</h3>
+      <table class="data">
+        <tr><th>Krav</th><th>Gäller</th></tr>
+        <tr><td>Extra bromskontroll</td><td>Tunga lastbilar och släp över 3,5 ton — högst 8 månader mellan kontrollerna, hos ackrediterat besiktningsorgan</td></tr>
+        <tr><td>Alkolås</td><td>Fordon över 3,5 ton som används fler än 100 timmar per år på Trafikverkets uppdrag</td></tr>
+        <tr><td>Backvarning</td><td>Lastbil, dumper eller annat fordon med begränsad sikt där personal eller trafikanter uppehåller sig</td></tr>
+      </table>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Backvarningslyktor placeras symmetriskt på varsin sida om mittlinjen, mellan 0,5 och 1,5 meter över markplan">
+          <line x1="40" y1="222" x2="600" y2="222" stroke="#16181A" stroke-width="2"/>
+          <rect x="190" y="46" width="260" height="160" fill="none" stroke="#16181A" stroke-width="2"/>
+          <rect x="190" y="120" width="260" height="30" fill="#D6D0C0"/>
+          <line x1="320" y1="40" x2="320" y2="212" stroke="#6B6A65" stroke-width="1.2" stroke-dasharray="6 6"/>
+          <text x="326" y="38" font-family="monospace" font-size="12" fill="#6B6A65">mittlinje</text>
+          <rect x="228" y="34" width="22" height="14" fill="#E8631C"/>
+          <rect x="390" y="34" width="22" height="14" fill="#E8631C"/>
+          <circle cx="262" cy="178" r="13" fill="#D9F24B" stroke="#16181A" stroke-width="2"/>
+          <circle cx="378" cy="178" r="13" fill="#D9F24B" stroke="#16181A" stroke-width="2"/>
+          <text x="243" y="205" font-family="monospace" font-size="11" fill="#16181A">back</text>
+          <text x="359" y="205" font-family="monospace" font-size="11" fill="#16181A">back</text>
+          <line x1="120" y1="150" x2="120" y2="222" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="114" y1="150" x2="126" y2="150" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="114" y1="222" x2="126" y2="222" stroke="#2F6B4F" stroke-width="1.5"/>
+          <text x="36" y="192" font-family="monospace" font-size="14" fill="#2F6B4F">0,5 m</text>
+          <line x1="150" y1="86" x2="150" y2="222" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="144" y1="86" x2="156" y2="86" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="144" y1="222" x2="156" y2="222" stroke="#2F6B4F" stroke-width="1.5"/>
+          <text x="160" y="80" font-family="monospace" font-size="14" fill="#2F6B4F">1,5 m</text>
+          <text x="470" y="176" font-family="monospace" font-size="12.5" fill="#16181A">tillåtet</text>
+          <text x="470" y="194" font-family="monospace" font-size="12.5" fill="#16181A">intervall</text>
+        </svg>
+        <figcaption>Backvarningslyktorna placeras symmetriskt på varsin sida om fordonets mittlinje, mellan 0,5 och 1,5 meter över markplan. De får bara vara tända när du backar. Tekniska krav: C gul 1, ECE R65, kategori X klass 2.</figcaption>
+      </figure>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">Viktigt</div>
+        <p>Backvarningslyktorna räcker inte i sig. De ska kompletteras med annan teknisk utrustning eller en backningsvakt.</p>
+      </div>
+
+      <h3>Fordonstyper</h3>
+      <table class="data">
+        <tr><th>Typ</th><th>Innebörd</th></tr>
+        <tr><td>Arbetsfordon</td><td>Fordon du utför arbete från eller som transporterar det du behöver — personbil, pickup, motorredskap, traktor</td></tr>
+        <tr><td>Lätt / tung lastbil</td><td>Under respektive över 3,5 ton totalvikt</td></tr>
+        <tr><td>Skyddsfordon</td><td>Används som personligt skydd; med TMA skyddar det även trafikanter i motorfordon</td></tr>
+        <tr><td>Varningsfordon</td><td>Förvarnar om att ett vägarbete kommer inom kort och vägleder förbi</td></tr>
+        <tr><td>Lotsbil</td><td>Leder trafikanter förbi arbetsplatsen — ska vara personbil klass I eller lätt lastbil</td></tr>
+        <tr><td>Efterfordon</td><td>Fordon som inte är släpfordon: vägmärkesvagn, sandspridare och liknande</td></tr>
+      </table>
+
+      <p>Arbete från en arbetsplattform, exempelvis skylift, kräver <b>alltid</b> ett fristående skyddsfordon utrustat med TMA. Fordon lastade med gods enligt lagen om transport av farligt gods får varken vara skyddsfordon eller varningsfordon.</p>
+
+      <h3>Rörligt, intermittent och fast arbete</h3>
+      <ul>
+        <li><b>Rörligt</b> — kontinuerlig rörelse som inte avviker markant från trafikrytmen. Sandning, saltning, snöplogning. Minst en helt fungerande varningslykta krävs.</li>
+        <li><b>Intermittent</b> — fortskrider ryckvis, är kortvarigt eller avviker tydligt i hastighet. Vägmarkering, slåtter, snövallsavskärning, snödikning.</li>
+        <li><b>Fast</b> — underhålls-, förstärknings- och byggnadsåtgärder med till större del markplacerade vägmärken och skydd.</li>
+      </ul>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">Siffra att komma ihåg</div>
+        <p>Vid intermittenta vägarbeten på motorväg ska den <b>verkliga</b> hastighet som trafikanterna kan passera arbetsplatsen i vara högst 70 km/h.</p>
+      </div>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skyddsområdet sträcker sig från buffertzonen till högst 250 meter från skyddet">
+          <rect x="20" y="60" width="600" height="66" fill="#E5E0D2"/>
+          <line x1="20" y1="93" x2="620" y2="93" stroke="#fff" stroke-width="2" stroke-dasharray="18 14"/>
+          <rect x="500" y="70" width="86" height="46" fill="#6B6A65"/>
+          <rect x="470" y="82" width="30" height="24" fill="#E8631C"/>
+          <text x="497" y="140" font-family="monospace" font-size="12" fill="#16181A">skydd (TMA)</text>
+          <rect x="386" y="60" width="84" height="66" fill="#E8631C" opacity="0.22"/>
+          <text x="392" y="52" font-family="monospace" font-size="12" fill="#E8631C">buffertzon</text>
+          <rect x="120" y="72" width="52" height="42" fill="none" stroke="#16181A" stroke-width="2"/>
+          <rect x="120" y="86" width="52" height="10" fill="#D9F24B"/>
+          <text x="104" y="140" font-family="monospace" font-size="12" fill="#16181A">arbetsfordon</text>
+          <line x1="120" y1="164" x2="470" y2="164" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="120" y1="158" x2="120" y2="170" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="470" y1="158" x2="470" y2="170" stroke="#2F6B4F" stroke-width="1.5"/>
+          <rect x="212" y="153" width="166" height="22" fill="#F2EFE6"/>
+          <text x="216" y="170" font-family="monospace" font-size="14" fill="#2F6B4F">skyddsområde, max 250 m</text>
+          <path d="M 620 42 L 596 42" stroke="#16181A" stroke-width="2" marker-end="url(#pil)"/>
+          <defs><marker id="pil" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#16181A"/></marker></defs>
+          <text x="500" y="34" font-family="monospace" font-size="12" fill="#16181A">trafikriktning</text>
+        </svg>
+        <figcaption>Skyddsområdet är avståndet mellan buffertzonen och högst 250 meter från skyddet — förutsatt att trafikanten har genomsikt hela sträckan. Vid 100 km/h ligger det mellan 60 och 250 meter vid god genomsikt. Backkrön och kurvor kortar området.</figcaption>
+      </figure>
+
+      <h3>X2 Markeringsskärm för hinder — måtten</h3>
+      <ul>
+        <li>Höjd minst <b>400 mm</b>.</li>
+        <li>Underkanten får sitta högst <b>1 200 mm</b> över vägbanan.</li>
+        <li>Ska täcka hela fordonets bredd, med indrag om högst 200 mm, och monteras centrerad.</li>
+        <li>Vid krav på två X2: minst 300 mm höga med minst 1 000 mm mellanrum.</li>
+        <li>Får förstärkas med två avstängningslyktor i klass L8H, blinkande växelvis eller parallellt.</li>
+        <li>Väghållningsfordon som står i skydd av skyddsfordon inom ett skyddsområde behöver inte bära X2.</li>
+      </ul>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="X2 markeringsskärm: minst 400 millimeter hög, underkant högst 1200 millimeter över vägbanan">
+          <line x1="40" y1="222" x2="600" y2="222" stroke="#16181A" stroke-width="2"/>
+          <rect x="230" y="60" width="220" height="80" fill="none" stroke="#16181A" stroke-width="2"/>
+          <circle cx="272" cy="200" r="16" fill="#16181A"/><circle cx="408" cy="200" r="16" fill="#16181A"/>
+          <g>
+            <rect x="222" y="140" width="236" height="34" fill="#16181A"/>
+            <rect x="226" y="144" width="228" height="26" fill="#D9F24B"/>
+            <g fill="#B33A2B">
+              <rect x="226" y="144" width="29" height="26"/><rect x="283" y="144" width="29" height="26"/>
+              <rect x="340" y="144" width="29" height="26"/><rect x="397" y="144" width="29" height="26"/>
+            </g>
+          </g>
+          <line x1="180" y1="140" x2="180" y2="174" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="174" y1="140" x2="186" y2="140" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="174" y1="174" x2="186" y2="174" stroke="#2F6B4F" stroke-width="1.5"/>
+          <text x="60" y="162" font-family="monospace" font-size="13.5" fill="#2F6B4F">min 400 mm</text>
+          <line x1="500" y1="174" x2="500" y2="222" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="494" y1="174" x2="506" y2="174" stroke="#2F6B4F" stroke-width="1.5"/>
+          <line x1="494" y1="222" x2="506" y2="222" stroke="#2F6B4F" stroke-width="1.5"/>
+          <text x="512" y="203" font-family="monospace" font-size="13.5" fill="#2F6B4F">max</text>
+          <text x="512" y="219" font-family="monospace" font-size="13.5" fill="#2F6B4F">1200 mm</text>
+          <text x="238" y="46" font-family="monospace" font-size="12.5" fill="#16181A">X2 centrerad, täcker fordonets bredd</text>
+        </svg>
+        <figcaption>X2 monteras centrerad och täcker fordonets bredd. Den gula reflexen ska vara fluorescerande.</figcaption>
+      </figure>
+
+      <h3>Övriga mått och krav på fordonsmärken</h3>
+      <ul>
+        <li>Vägmärken på fordon ska vara i minst storlek Normal. Utmärkning får <b>inte</b> visas under transport till och från arbetsplatsen.</li>
+        <li>X5 Gul ljuspil ska användas på mötesseparerade vägar och bör finnas på alla skyddsklassade vägar. Visa alltid pilen på den sida trafikanten ska passera.</li>
+        <li>Både X5 och D2 ska vara minst storlek Stor med underkanten minst 1,7 meter över vägbanan. D2 på skyddsklassad väg: 900 mm i diameter på det första fordon trafikanten möter.</li>
+        <li>Gult kryss visas när trafikanten inte kan eller ska köra om.</li>
+        <li>X6 Särskild varningsanordning används vid bärgning, med texten Bärgning — kan placeras på marken cirka 150 meter före bärgningsplatsen.</li>
+        <li>Redskap som är bredare än 260 cm, eller skjuter ut mer än 20 cm utanför fordonet, ska vara tydligt utmärkt vid färd på väg.</li>
+        <li>Arbetsbelysning får inte riktas så att bakomvarande trafikanter tror att de möter ett fordon.</li>
+      </ul>
+
+      <h3>Varningsfordon och lotsfordon</h3>
+      <ul>
+        <li>Varningsfordonet framförs på vägrenen och bär varningslykta, X2 med lyktor samt övriga fordonsmärken. Avståndet till arbetsplatsen anges på tilläggstavla — förslagsvis 400 m och 700 m vid två varningsfordon, 400 m vid ett.</li>
+        <li>På skyddsklassade vägar ska varningsfordon vara utrustade med TMA.</li>
+        <li>Lotsbilen bär J2 med texten LOTS FÖLJ MIG i texthöjd 200 mm (150 mm i VMS-utförande) och ska ha extra högt placerade bromsljus och blinkers ovanför lotsupplysningen.</li>
+      </ul>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">Lotshastigheter — tänk på 2,5-metersgränsen</div>
+        <p><b>Max 30 km/h</b> om vägarbetare befinner sig närmare trafiken än 2,5 meter.<br>
+           <b>Max 50 km/h</b> om vägarbetare vistas längre från trafiken än 2,5 meter.</p>
+      </div>
+
+      <h3>Varselkläder</h3>
+      <ul>
+        <li>Varselklädseln ska uppfylla EN ISO 20471 (tidigare EN 471) klass 3 och ha tydlig CE-märkning.</li>
+        <li>Vid mörker, dis, dimma eller annan dålig sikt ska dessutom varselbyxa med lågt sittande reflex i lägst klass 2 användas. Den extra reflexen ska vara minst 50 mm bred och sitta i höjd med fotlederna.</li>
+        <li>Vakt ska bära varseljacka med lång ärm i fluorescerande gul färg.</li>
+        <li>Logotyper och andra icke fluorescerande färgsättningar får inte påverka den krävda ytan.</li>
+      </ul>
+
+      <h3>Trafikregler du får frangå</h3>
+      <p>Trafikförordningens 12 kap. innehåller bestämmelser för väghållningsarbete. Du får bland annat köra i annat körfält än det längst till höger, byta körfält oberoende av körfältsmarkeringar, korsa spärrlinje, köra på vägrenen och stanna eller parkera på platser som annars är förbjudna. På motorväg och motortrafikled får du framföra fordon som inte kan köra fortare än 40 km/h, samt vända och backa.</p>
+
+      <div class="nyckel">
+        <div class="nyckel__rubrik">Villkoret</div>
+        <p>Avvikelserna får ske <b>endast om du iakttar särskild försiktighet</b>. Övriga trafikregler gäller fortfarande fullt ut — du får till exempel inte stanna så att fara uppstår eller trafiken hindras i onödan.</p>
+      </div>
+
+      <h3>Olycksbilden</h3>
+      <ul>
+        <li>Upphinnandeolyckor är den enskilt vanligaste olyckstypen vid vägarbeten — omkring en tredjedel av alla olyckor.</li>
+        <li>De flesta olyckor sker runt klockan 16, när trafikanterna har bråttom hem. Planera avslutet av intermittenta arbeten efter det.</li>
+        <li>Vid vinterväghållning körde omkring 45 procent av de svårt skadade förarna traktor. En majoritet av de skadade vägarbetarna var inne i sina fordon — använd säkerhetsbältet.</li>
+      </ul>
+    `
   }
 ];
 
@@ -721,6 +999,80 @@ const FRAGOR = [
   { k:"TA-plan & uppställning", f:"Vilken kapacitetsklass på tvärgående skyddsanordning får användas på alla vägar?",
     a:["1000/50","1500/80","2000/100","2500/120"], r:2,
     e:"En tvärgående skyddsanordning med kapacitet 2000/100 får användas på samtliga vägar." },
+
+
+  // --- Väghållningsfordon ---
+  { k:"Väghållningsfordon", f:"Vilket är grundkravet för att ett fordon ska få användas i väghållningsarbete?",
+    a:["Att det är målat i orange","Att det är försett med godkänd varningslykta","Att det väger minst 3,5 ton","Att det har alkolås"], r:1,
+    e:"Varningslyktan är grundkravet. Den varnar andra trafikanter när du ställer upp fordonet eller kör så att det kan utgöra hinder eller fara." },
+
+  { k:"Väghållningsfordon", f:"På vilken höjd över markplan ska backvarningslyktor placeras?",
+    a:["Mellan 0,2 och 0,8 meter","Mellan 0,5 och 1,5 meter","Mellan 1,0 och 2,0 meter","Höjden är fri"], r:1,
+    e:"Mellan 0,5 och 1,5 meter över markplan, symmetriskt på varsin sida om fordonets mittlinje. De får bara vara tända när du backar." },
+
+  { k:"Väghållningsfordon", f:"Hur ofta ska den extra bromskontrollen göras på tunga lastbilar över 3,5 ton?",
+    a:["Högst 8 månader mellan kontrollerna","Var tredje månad","En gång per år","Endast vid ägarbyte"], r:0,
+    e:"Tiden mellan bromskontrollerna får inte överstiga 8 månader. Kontrollen görs hos ett ackrediterat besiktningsorgan." },
+
+  { k:"Väghållningsfordon", f:"När krävs godkänt alkolås enligt Trafikverkets krav?",
+    a:["I samtliga väghållningsfordon","I fordon över 3,5 ton som används fler än 100 timmar per år på Trafikverkets uppdrag","Endast i lotsbilar","Endast vid vinterväghållning"], r:1,
+    e:"Kravet kombinerar två villkor: över 3,5 tons totalvikt och fler än 100 timmar per år på Trafikverkets uppdrag." },
+
+  { k:"Väghållningsfordon", f:"Vilken lägsta höjd gäller för en X2 Markeringsskärm på fordon?",
+    a:["200 mm","300 mm","400 mm","600 mm"], r:2,
+    e:"Minst 400 mm hög. Underkanten får inte placeras högre än 1 200 mm över vägbanan." },
+
+  { k:"Väghållningsfordon", f:"Vad gäller om kontraktet kräver två X2 Markeringsskärmar på fordonet?",
+    a:["Minst 300 mm höga med minst 1 000 mm mellanrum","Minst 400 mm höga med 500 mm mellanrum","De ska sitta kant i kant","De ska monteras på var sin sida av fordonet"], r:0,
+    e:"Vid två X2 gäller minst 300 mm höjd och minst 1 000 mm mellanrum mellan dem." },
+
+  { k:"Väghållningsfordon", f:"Vilken högsta verkliga passagehastighet gäller vid intermittenta vägarbeten på motorväg?",
+    a:["50 km/h","70 km/h","90 km/h","Ingen särskild gräns"], r:1,
+    e:"Den verkliga hastighet som trafikanterna kan köra förbi väghållningsfordonen eller arbetsplatsen i ska vara högst 70 km/h." },
+
+  { k:"Väghållningsfordon", f:"Hur fort får efterföljande trafik köra om en vägarbetare befinner sig närmare trafiken än 2,5 meter?",
+    a:["Max 30 km/h","Max 50 km/h","Max 70 km/h","Max 20 km/h"], r:0,
+    e:"Lotsfordonet kör så att efterföljande trafik inte kan färdas fortare än 30 km/h. Är avståndet större än 2,5 meter gäller max 50 km/h." },
+
+  { k:"Väghållningsfordon", f:"Vad ska en lotsbil vara för fordonstyp?",
+    a:["Tung lastbil","Personbil klass I eller lätt lastbil","Motorredskap","Vilket fordon som helst med varningslykta"], r:1,
+    e:"Lotsbil ska vara personbil klass I eller lätt lastbil. Den bär J2 med texten LOTS FÖLJ MIG i texthöjd 200 mm." },
+
+  { k:"Väghållningsfordon", f:"Vad gäller för fordonsmonterade vägmärken under transport till och från arbetsplatsen?",
+    a:["De ska alltid visas","Utmärkning får inte visas under transport","De ska täckas med presenning","De ska visas endast i mörker"], r:1,
+    e:"Utmärkning får inte visas under transport till och från arbetsplatsen — annars tappar märkena sin trovärdighet." },
+
+  { k:"Väghållningsfordon", f:"Vilken diameter ska märket D2 ha på det första fordon trafikanten möter på en skyddsklassad väg?",
+    a:["600 mm","750 mm","900 mm","1 200 mm"], r:2,
+    e:"Minst storleken Stor, 900 mm i diameter. Underkanten på både D2 och X5 ska sitta minst 1,7 meter över vägbanan." },
+
+  { k:"Väghållningsfordon", f:"När får ett fordon lastat med farligt gods vara skyddsfordon eller varningsfordon?",
+    a:["Alltid, om det har TMA","Aldrig","Endast på lågklassade vägar","Endast nattetid"], r:1,
+    e:"Fordon lastade med gods som omfattas av lagen om transport av farligt gods får varken vara skyddsfordon eller varningsfordon." },
+
+  { k:"Väghållningsfordon", f:"Vilken klass ska varselklädseln uppfylla enligt EN ISO 20471?",
+    a:["Klass 1","Klass 2","Klass 3","Klass 4"], r:2,
+    e:"Klass 3 med tydlig CE-märkning. Vid dålig sikt tillkommer varselbyxa med lågt sittande reflex i lägst klass 2." },
+
+  { k:"Väghållningsfordon", f:"Vad är villkoret för att få frångå vissa trafikregler under väghållningsarbete?",
+    a:["Att arbetet är brådskande","Att särskild försiktighet iakttas","Att varningslyktan är tänd","Att arbetsledaren godkänt det"], r:1,
+    e:"Trafikförordningens 12 kap. tillåter avvikelserna endast om särskild försiktighet iakttas. Övriga trafikregler gäller fortfarande." },
+
+  { k:"Väghållningsfordon", f:"Vad gäller för ett arbetsfordon som utför arbete från en arbetsplattform, exempelvis skylift?",
+    a:["Det räcker med varningslykta","Det krävs alltid ett fristående skyddsfordon utrustat med TMA","Det krävs endast X2","Inga särskilda krav"], r:1,
+    e:"Personkorgs- och plattformsarbeten kräver alltid ett fristående skyddsfordon med TMA. Fordonet som bär plattformen får inte själv ha eller dra TMA." },
+
+  { k:"Väghållningsfordon", f:"När ska X6 Särskild varningsanordning användas?",
+    a:["Vid bärgningsarbete","Vid snöplogning","Vid slåtter","Vid all vinterväghållning"], r:0,
+    e:"X6 används vid bärgningsarbete, försedd med texten Bärgning. Den kan även placeras på marken cirka 150 meter före bärgningsplatsen." },
+
+  { k:"Väghållningsfordon", f:"Vilken är den enskilt vanligaste olyckstypen vid vägarbeten?",
+    a:["Mötesolyckor","Singelolyckor","Upphinnandeolyckor","Viltolyckor"], r:2,
+    e:"Upphinnandeolyckor stod för omkring en tredjedel av olyckorna. Trafikanterna uppmärksammade inte vägarbetet i tid eller hann inte stanna." },
+
+  { k:"Väghållningsfordon", f:"Vid vilken tid på dygnet inträffar de flesta olyckorna vid vägarbeten?",
+    a:["Runt klockan 08","Runt klockan 12","Runt klockan 16","Runt midnatt"], r:2,
+    e:"Runt 16-tiden, när trafikanterna har bråttom hem från jobbet. Planera avslutet av intermittenta arbeten med den riskfaktorn i åtanke." },
 
   // --- Kompetens & personlig säkerhet ---
   { k:"Kompetens & personlig säkerhet", f:"Vilket steg riktar sig till utmärkningsansvarig (tidigare nivå 3A/3B)?",
@@ -1149,6 +1501,78 @@ const SLUTPROV = [
     {f:"Vid kontroll upptäcks en brist som innebär omedelbar och allvarlig fara. Vad ska göras?",
      a:["Arbetet fortsätter tills nästa planerade kontroll","Den berörda verksamheten stoppas eller säkras och bristen åtgärdas innan arbetet återupptas","Bristen dokumenteras men behöver inte åtgärdas"],
      r:1, e:"En omedelbar allvarlig risk måste undanröjas innan arbetet fortsätter."}
+  ]
+},
+{
+  del:"Del 6 — Väghållningsfordon och fordonsutmärkning",
+  not:"Frågorna bygger på Trafikverkets häfte Arbeta med väghållningsfordon och rör fordonskrav, utmärkning på fordon, skyddsområde, lotsning och trafikregler enligt Trafikförordningens 12 kap.",
+  fragor:[
+    {f:"Vilka tekniska krav gäller för väghållningsfordonets varningslykta?",
+     a:["Färg C gul 1, klass ECE R65, kategori T alternativt X","Vitt sken, valfri klass","Blått sken enligt utryckningsstandard"],
+     r:0, e:"Varningslyktan ska vara godkänd, synlig från alla håll, i färgen C gul 1 och uppfylla ECE R65 kategori T alternativt X."},
+    {f:"Vad ska visa från förarplatsen att varningslyktan är tänd?",
+     a:["En summer","En kontrollampa med orange sken","Ingenting särskilt krävs"],
+     r:1, e:"En kontrollampa med orange sken ska finnas väl synlig från förarplatsen."},
+    {f:"På vilket avstånd och vilken ögonhöjd ska varningslyktan vara synlig för trafikanten?",
+     a:["10 meter och 1,7 meter","20 meter och 1,2 meter","50 meter och 1,0 meter"],
+     r:1, e:"Måttet är 20 meters avstånd vid 1,2 meters ögonhöjd."},
+    {f:"När får backvarningslyktorna vara tända?",
+     a:["Endast när du backar","Under hela arbetspasset","Under all körning på arbetsplatsen"],
+     r:0, e:"Backvarningslyktorna får endast tändas och användas när du backar."},
+    {f:"Vad ska backvarningslyktorna kompletteras med?",
+     a:["Ingenting, de räcker i sig","Annan teknisk utrustning eller backningsvakt","Enbart en extra spegel"],
+     r:1, e:"Lyktorna ska kompletteras med annan teknisk utrustning eller en backningsvakt som varnar och vägleder."},
+    {f:"Vilket arbete räknas som rörligt arbete?",
+     a:["Sandning, saltning och snöplogning","Vägmarkering och slåtter","Beläggningsarbete med markplacerade märken"],
+     r:0, e:"Rörligt arbete sker i kontinuerlig rörelse som inte avviker markant från trafikrytmen. Vägmarkering och slåtter är intermittent arbete."},
+    {f:"Vad kännetecknar intermittent arbete?",
+     a:["Arbete som helt saknar utmärkning","Arbete som fortskrider ryckvis, är kortvarigt eller avviker tydligt i hastighet","Arbete som endast sker nattetid"],
+     r:1, e:"Exempel är vägmarkering, slåtter, snövallsavskärning och snödikning."},
+    {f:"Vad är skyddsområdet?",
+     a:["Avståndet mellan buffertzonen och högst 250 meter från skyddet vid genomsikt","Hela vägens längd inom arbetsplatsen","Ytan innanför avstängningen där material lagras"],
+     r:0, e:"Skyddsområdet förutsätter att trafikanten har genomsikt hela sträckan. Vid 100 km/h ligger det mellan 60 och 250 meter vid god genomsikt."},
+    {f:"Vad förkortar skyddsområdet i praktiken?",
+     a:["Backkrön och kurvor som ger dålig genomsikt","Att arbetet utförs snabbt","Att fordonet har fler varningslyktor"],
+     r:0, e:"Dålig genomsikt, exempelvis vid backkrön och kurvor, gör att skyddsområdet blir kortare."},
+    {f:"Med vilken klass av lyktor får X2 Markeringsskärm förstärkas?",
+     a:["Klass L8H, blinkande växelvis eller parallellt","Klass L2H med fast sken","Inga lyktor är tillåtna på X2"],
+     r:0, e:"Två avstängningslyktor i klass L8H. Minimikravet är dock att fordonets ordinarie roterande varningslyktor är påslagna och syns runt om."},
+    {f:"Behöver ett väghållningsfordon som står i skydd av ett skyddsfordon inom skyddsområdet bära X2?",
+     a:["Ja, alltid","Nej","Endast på motorväg"],
+     r:1, e:"Fordon i skydd av skyddsfordon inom ett skyddsområde behöver inte bära X2."},
+    {f:"Vad gäller för Battenburgmönster på väghållningsfordon?",
+     a:["Det ersätter kravet på X2 Markeringsskärm","Det kan aldrig ersätta krav om X2 Markeringsskärm","Det får endast användas på lotsbilar"],
+     r:1, e:"Mönstret består av blå och fluorescerande orange rutor i förhållande cirka 1:3, appliceras på magnetremsa och används endast vid aktivt vägarbete — men ersätter aldrig X2."},
+    {f:"Vilka tilläggstavlor föreslås för avståndsangivelse vid två varningsfordon?",
+     a:["100 m och 200 m","400 m och 700 m","1 000 m och 2 000 m"],
+     r:1, e:"400 m och 700 m vid två varningsfordon, och 400 m när det är ett varningsfordon."},
+    {f:"Hur fort får efterföljande trafik köra om vägarbetare vistas längre från trafiken än 2,5 meter?",
+     a:["Max 30 km/h","Max 50 km/h","Max 70 km/h"],
+     r:1, e:"Max 50 km/h. Är avståndet mindre än 2,5 meter gäller i stället max 30 km/h."},
+    {f:"Vilken texthöjd gäller för J2 med texten LOTS FÖLJ MIG i vanligt utförande?",
+     a:["150 mm","200 mm","300 mm"],
+     r:1, e:"200 mm i vanligt utförande. Väljer du märket i VMS-utförande får texthöjden vara 150 mm."},
+    {f:"Vad gäller för arbetsbelysning med vitt ljus?",
+     a:["Den får inte riktas så att bakomvarande trafikanter tror att de möter ett fordon","Den ska alltid riktas rakt bakåt","Den är förbjuden vid allt vägarbete"],
+     r:0, e:"Riktas belysningen rakt bakåt kan trafikanten uppfatta det som att ditt fordon kommer emot honom eller henne."},
+    {f:"När ska ett påmonterat redskap, exempelvis snöplog, vara tydligt utmärkt vid färd på väg?",
+     a:["När det är bredare än 260 cm eller skjuter ut mer än 20 cm utanför fordonet","Endast vintertid","Endast om redskapet är gult"],
+     r:0, e:"Kravet utgår från redskapets utstick och totalbredd, inte från årstid."},
+    {f:"Vad gäller enligt Trafikförordningens 12 kap. för avvikelser från trafikregler?",
+     a:["De får ske endast om särskild försiktighet iakttas","De får ske fritt under arbetstid","De gäller även privat körning till arbetsplatsen"],
+     r:0, e:"Kapitlet ger vissa undantag, men bara under förutsättning att särskild försiktighet iakttas. Övriga trafikregler gäller fortfarande fullt ut."},
+    {f:"Vilken högsta hastighet får ett fordon ha och ändå framföras på motorväg vid väghållningsarbete?",
+     a:["Fordon som inte kan eller får framföras fortare än 40 km/h","Minst 60 km/h krävs alltid","Inga fordon under 70 km/h är tillåtna"],
+     r:0, e:"Vid arbeten på motorvägar och motortrafikleder får du framföra motorfordon som inte kan eller får köras fortare än 40 km/h, samt vända och backa."},
+    {f:"Vilken standard och klass gäller för varselklädsel vid vägarbete?",
+     a:["EN ISO 20471 klass 3 med tydlig CE-märkning","EN ISO 20471 klass 1","Ingen standard krävs om varningslykta finns"],
+     r:0, e:"Klass 3 är kravet. Vid mörker, dis eller dimma tillkommer varselbyxa med lågt sittande reflex i lägst klass 2."},
+    {f:"Vilken olyckstyp är den enskilt vanligaste vid vägarbeten?",
+     a:["Upphinnandeolyckor","Viltolyckor","Korsningsolyckor"],
+     r:0, e:"Omkring en tredjedel av alla olyckor vid vägarbeten var upphinnandeolyckor."},
+    {f:"Vid vilken tid på dygnet inträffar flest olyckor vid vägarbeten?",
+     a:["Runt klockan 08","Runt klockan 16","Runt klockan 22"],
+     r:1, e:"Runt 16-tiden. Planera vägarbetet och avslutet av intermittent arbete utifrån den riskfaktorn."}
   ]
 }
 ];
