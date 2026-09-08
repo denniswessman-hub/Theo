@@ -242,6 +242,55 @@ table.data td:first-child{font-weight:600}
 .facitpost__s b{color:var(--gron)}
 .facitpost__e{font-size:14.5px;color:var(--grå);margin-top:5px}
 
+.stegtabell{margin-bottom:26px}
+.stegtabell table.data td:first-child{white-space:nowrap;font-family:var(--mono);color:var(--orange)}
+
+/* ---- kravlista ---- */
+.kravlegend{
+  font-size:13.5px;color:var(--grå);line-height:2.1;
+  margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--linje);
+}
+.kravgrupp{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:23px;line-height:1.05;letter-spacing:.01em;
+  margin:34px 0 4px;padding-top:16px;border-top:3px solid var(--asfalt);
+}
+.kravgrupp:first-child{margin-top:0}
+.kravnot{color:var(--grå);font-size:14.5px;margin-bottom:16px;max-width:62ch}
+.krav{
+  background:#fff;border:1px solid var(--linje);
+  padding:16px 18px;margin-bottom:10px;
+}
+.krav__topp{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:8px}
+.krav__namn{font-family:var(--display);font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:1.1}
+.krav__typ{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 8px;border:1.5px solid;white-space:nowrap;
+}
+.krav__typ--lag{color:#5F0000;border-color:#5F0000}
+.krav__typ--trv{color:var(--orange);border-color:var(--orange)}
+.krav__typ--bransch{color:#6C757D;border-color:#6C757D}
+.krav__rad{display:flex;gap:10px;font-size:14.5px;margin-top:5px;line-height:1.5}
+.krav__etikett{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--grå);flex:0 0 92px;padding-top:3px;
+}
+.krav__varde{flex:1}
+.krav__kalla{font-family:var(--mono);font-size:11.5px;color:var(--grå);margin-top:9px}
+.varning{
+  background:var(--asfalt);color:#F0DADA;padding:20px 20px;margin-top:36px;
+}
+.varning__rubrik{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--fluor);margin-bottom:8px;
+}
+.varning p{margin:0;font-size:14.5px;line-height:1.6}
+@media (max-width:600px){
+  .krav__rad{flex-direction:column;gap:2px}
+  .krav__etikett{flex:none;padding-top:0}
+  .kravgrupp{font-size:19px}
+}
+
 /* ---- diagram ---- */
 .diagram{
   background:#fff;border:1px solid var(--linje);
@@ -338,6 +387,8 @@ footer p{max-width:64ch}
       <button class="flik" role="tab" aria-selected="true" data-panel="kunskap">Kunskapsbank</button>
       <button class="flik" role="tab" aria-selected="false" data-panel="quiz">Quiz</button>
       <button class="flik" role="tab" aria-selected="false" data-panel="slutprov">Slutprov</button>
+      <button class="flik" role="tab" aria-selected="false" data-panel="steg">Kompetenssteg</button>
+      <button class="flik" role="tab" aria-selected="false" data-panel="krav">Kravlista</button>
       <button class="flik" role="tab" aria-selected="false" data-panel="facit">Facit</button>
     </div>
   </div>
@@ -368,6 +419,24 @@ footer p{max-width:64ch}
         <a class="kalla" href="https://bransch.trafikverket.se/for-dig-i-branschen/Arbetsmiljo-och-sakerhet/Arbete-pa-vag/Skyddsanordningar-och-annan-sakerhet/" target="_blank" rel="noopener">
           <span class="kalla__t">Skyddsanordningar och annan säkerhet</span>
           <span class="kalla__d">Trafikverkets branschsida om varselkläder, varningslyktor, fordonsutmärkning, TMA, räcken och barriärer.</span>
+          <span class="kalla__u">bransch.trafikverket.se</span>
+        </a>
+
+        <a class="kalla" href="https://bransch.trafikverket.se/for-dig-i-branschen/Arbetsmiljo-och-sakerhet/Arbete-pa-vag/kompetenskrav-i-upphandlad-verksamhet/kompetens-for-arbete-pa-vag-apv/steg-1-grundkompetens-apv/" target="_blank" rel="noopener">
+          <span class="kalla__t">Steg 1: Grundkompetens APV</span>
+          <span class="kalla__d">Trafikverkets beskrivning av 1.1–1.4 och vad kompetensintyget ska täcka.</span>
+          <span class="kalla__u">bransch.trafikverket.se</span>
+        </a>
+
+        <a class="kalla" href="https://bransch.trafikverket.se/for-dig-i-branschen/Arbetsmiljo-och-sakerhet/Arbete-pa-vag/kompetenskrav-i-upphandlad-verksamhet/kompetens-for-arbete-pa-vag-apv/steg-2-kompetenskrav-med-certifieringskrav/" target="_blank" rel="noopener">
+          <span class="kalla__t">Steg 2: Kompetenskrav APV utförare</span>
+          <span class="kalla__d">Rollbeskrivningarna för 2.1, 2.2 och 2.3 med länkar till Trafikverkets kompetensplaner. Grunden för delprovet Kompetenssteg.</span>
+          <span class="kalla__u">bransch.trafikverket.se</span>
+        </a>
+
+        <a class="kalla" href="https://bransch.trafikverket.se/for-dig-i-branschen/Arbetsmiljo-och-sakerhet/Arbete-pa-vag/kompetenskrav-i-upphandlad-verksamhet/kompetens-for-arbete-pa-vag-apv/fragor-och-svar-kompetens-arbete-pa-vag/" target="_blank" rel="noopener">
+          <span class="kalla__t">Frågor och svar om kompetens för arbete på väg</span>
+          <span class="kalla__d">Trafikverkets egna svar på gränsdragningsfrågor mellan stegen — bra läsning inför omprov.</span>
           <span class="kalla__u">bransch.trafikverket.se</span>
         </a>
 
@@ -445,6 +514,74 @@ footer p{max-width:64ch}
 
       <div class="provfot">
         <button class="knapp knapp--tyst" id="nollstallknapp">Nollst&auml;ll provet</button>
+      </div>
+    </section>
+
+    <!-- ============ DELPROV KOMPETENSSTEG ============ -->
+    <section class="panel" id="panel-steg" role="tabpanel" hidden>
+      <h2 class="avsnitt">Delprov: vilket steg gäller?</h2>
+      <p class="underrad">
+        Fokuserad tr&auml;ning p&aring; den vanligaste f&auml;llan &mdash; att koppla r&auml;tt APV-steg till r&auml;tt
+        arbetsuppgift. Kravet styrs av <b>vad du faktiskt g&ouml;r i kontraktet</b>, inte av din yrkestitel.
+        Fr&aring;gorna &auml;r till st&ouml;rre delen scenariobaserade.
+      </p>
+
+      <div class="stegtabell">
+        <table class="data">
+          <tr><th>Steg</th><th>Roll / arbetsuppgift</th><th>Verifieras med</th></tr>
+          <tr><td>1.1</td><td>Allm&auml;n grundkompetens &mdash; alla som utf&ouml;r eller vistas p&aring; arbetsplatsen</td><td>Kompetensintyg fr&aring;n arbetsgivaren</td></tr>
+          <tr><td>1.2</td><td>F&ouml;rare av v&auml;gh&aring;llningsfordon</td><td>Kompetensintyg fr&aring;n arbetsgivaren</td></tr>
+          <tr><td>1.3</td><td>Utf&ouml;r sj&auml;lva v&auml;garbetet p&aring; v&auml;gen &mdash; anpassad efter arbetet</td><td>Kompetensintyg fr&aring;n arbetsgivaren</td></tr>
+          <tr><td>1.4</td><td>Vakt och lots (nytt i version 2)</td><td>Kompetensintyg fr&aring;n arbetsgivaren</td></tr>
+          <tr><td>2.1</td><td>F&ouml;rare av TMA-fordon, eller intermittent arbete p&aring; skyddsklassad v&auml;g</td><td>Certifiering &mdash; giltig 4 &aring;r</td></tr>
+          <tr><td>2.2</td><td>Utm&auml;rkningsansvarig: utm&auml;rkning, daglig kontroll, ansvar f&ouml;r vakter och lotsar</td><td>Certifiering &mdash; giltig 4 &aring;r</td></tr>
+          <tr><td>2.3</td><td>Skyddsanordningsansvarig: etablering av skyddsanordningar (ej TMA) p&aring; fasta arbetsplatser</td><td>Certifiering &mdash; giltig 4 &aring;r</td></tr>
+          <tr><td>3.0</td><td>Styra och leda entreprenader och projekteringstj&auml;nster</td><td>Certifiering</td></tr>
+        </table>
+      </div>
+
+      <div class="provbar" id="stegbar">
+        <div class="provbar__rad">
+          <span class="provbar__text" id="steg-status">0 av 0 besvarade</span>
+          <span class="provbar__poang" id="steg-poang">0 r&auml;tt</span>
+        </div>
+        <div class="matare__spar"><div class="matare__fyll" id="steg-fyll"></div></div>
+      </div>
+
+      <div id="stegprov"></div>
+
+      <div class="provfot">
+        <button class="knapp knapp--tyst" id="stegnollstall">Nollst&auml;ll delprovet</button>
+      </div>
+    </section>
+
+    <!-- ============ KRAVLISTA ============ -->
+    <section class="panel" id="panel-krav" role="tabpanel" hidden>
+      <h2 class="avsnitt">Kravlista: bergtekniker vid statlig v&auml;g</h2>
+      <p class="underrad">
+        Samlad &ouml;versikt &ouml;ver beh&ouml;righeter, intyg och certifikat som kan bli aktuella f&ouml;r
+        bergs&auml;kring, borrning, n&auml;tning, bultning och skrotning intill trafikerad v&auml;g.
+        Filtrera p&aring; vem som st&auml;ller kravet.
+      </p>
+
+      <div class="valrad" id="kravfilter"></div>
+
+      <div class="kravlegend">
+        <span class="krav__typ krav__typ--lag">Lagkrav</span> f&ouml;ljer av f&ouml;rfattning &mdash;
+        <span class="krav__typ krav__typ--trv">Best&auml;llare</span> f&ouml;ljer av Trafikverkets regelverk eller kontraktet &mdash;
+        <span class="krav__typ krav__typ--bransch">Bransch</span> f&ouml;ljer av f&ouml;rs&auml;kringsvillkor, branschnorm eller arbetsgivarens egna regler.
+      </div>
+
+      <div id="kravlista"></div>
+
+      <div class="varning">
+        <div class="varning__rubrik">L&auml;s detta innan du anv&auml;nder listan skarpt</div>
+        <p>
+          Listan &auml;r en sammanst&auml;llning f&ouml;r planering och överblick, inte ett juridiskt besked.
+          Exakt vad som g&auml;ller avg&ouml;rs av det enskilda kontraktet, av arbetsgivarens riskbed&ouml;mning
+          och av vilken regelversion kontraktet &aring;beropar. St&auml;m alltid av med arbetsledningen och
+          med Svevias egna rutiner innan n&aring;gon bokar eller avbokar en utbildning.
+        </p>
       </div>
     </section>
 
@@ -630,15 +767,18 @@ const MODULER = [
       <p>Trafikverket ställer kompetenskrav på alla som utför arbete på eller vid väg. Kraven är indelade i steg, och rätt steg beror på vilken roll du har på arbetsplatsen.</p>
 
       <table class="data">
-        <tr><th>Steg</th><th>Riktar sig till</th></tr>
-        <tr><td>1.1</td><td>Allmän grundkompetens för alla som vistas på en vägarbetsplats</td></tr>
-        <tr><td>1.2</td><td>Förare av fordon i väghållningsarbete</td></tr>
-        <tr><td>1.3</td><td>Den som utför vissa typer av väghållningsarbete</td></tr>
-        <tr><td>1.4</td><td>Vakt och lots vid vägarbete</td></tr>
-        <tr><td>2.1</td><td>Fördjupad kompetens, bl.a. förberedande för TMA-fordon</td></tr>
-        <tr><td>2.2</td><td>Utmärkningsansvarig (tidigare nivå 3A/3B)</td></tr>
+        <tr><th>Steg</th><th>Riktar sig till</th><th>Verifiering</th></tr>
+        <tr><td>1.1</td><td>Alla som utför arbete på väg upphandlat av Trafikverket</td><td>Kompetensintyg</td></tr>
+        <tr><td>1.2</td><td>Förare av väghållningsfordon</td><td>Kompetensintyg</td></tr>
+        <tr><td>1.3</td><td>Den som utför själva vägarbetet — anpassad efter arbetets art</td><td>Kompetensintyg</td></tr>
+        <tr><td>1.4</td><td>Vakt och lots (eget steg i version 2)</td><td>Kompetensintyg</td></tr>
+        <tr><td>2.1</td><td>Förare av TMA-fordon samt förare som utför intermittent arbete på skyddsklassad väg</td><td>Certifiering, 4 år</td></tr>
+        <tr><td>2.2</td><td>Utmärkningsansvarig: utmärkning, daglig kontroll av trafik- och skyddsanordningar, ansvar för vakter och lotsar</td><td>Certifiering, 4 år</td></tr>
+        <tr><td>2.3</td><td>Skyddsanordningsansvarig: etablering av skyddsanordningar (ej TMA) på fasta arbetsplatser</td><td>Certifiering, 4 år</td></tr>
+        <tr><td>3.0</td><td>Vissa roller inom att styra och leda entreprenader och projekteringstjänster</td><td>Certifiering</td></tr>
       </table>
-      <p>Kontrollera alltid vilket steg din specifika arbetsuppgift och beställarens kontrakt kräver — indelningen har ändrats över tid och äldre nivåbeteckningar förekommer fortfarande i tal.</p>
+      <p>Kravet styrs av vad du faktiskt gör i det aktuella kontraktet, inte av din yrkestitel. Har du flera funktioner kan flera certifieringar krävas samtidigt. Kontrollera också vilken regelversion kontraktet bygger på — version 2 gäller i kontrakt skrivna efter 2024-09-01, äldre kontrakt följer version 1. Äldre nivåbeteckningar som 3A och 3B förekommer fortfarande i tal.</p>
+      <p>Träna på gränsdragningarna under fliken <b>Kompetenssteg</b>.</p>
 
       <h3>Personlig skyddsutrustning</h3>
       <ul>
@@ -1681,6 +1821,509 @@ document.getElementById("nollstallknapp").addEventListener("click", ()=>{
   byggSlutprov();
   window.scrollTo({top:0});
 });
+
+
+/* =====================================================================
+   DELPROV — VILKET KOMPETENSSTEG GÄLLER?
+   Bygger på TDOK 2018:0371 och Trafikverkets beskrivning av steg 1–3.
+   ===================================================================== */
+
+const STEGPROV = [
+{
+  del:"A — Grundprincipen",
+  not:"Kravet följer arbetsuppgiften i det aktuella kontraktet, inte yrkestiteln. Har du flera funktioner kan flera krav gälla samtidigt.",
+  fragor:[
+    {f:"Vad avgör vilket APV-steg en person behöver?",
+     a:["Yrkestiteln på anställningsavtalet","Vad personen faktiskt utför för arbetsuppgifter i kontraktet","Antalet år i branschen"],
+     r:1, e:"Kravet styrs av arbetsuppgiften och rollen, inte av titeln. En bergstekniker, snickare och elektriker kan alla hamna på samma steg om de gör samma sak på vägen."},
+    {f:"Hur många steg består Trafikverkets kompetenskrav av?",
+     a:["Två","Tre","Fem"],
+     r:1, e:"Tre steg: grundkompetens (steg 1), kompetenskrav för utförare av säkerhetsprioriterade arbeten (steg 2) och styra och leda (steg 3)."},
+    {f:"Vad heter regelverket som styr APV-kompetenskraven?",
+     a:["TDOK 2018:0371","TDOK 2012:86","AFS 2023:13"],
+     r:0, e:"TDOK 2018:0371 reglerar kompetenskraven. TDOK 2012:86 är de tekniska kraven (TRVK Apv) och AFS 2023:13 är Arbetsmiljöverkets föreskrifter — tre olika dokument."},
+    {f:"Kan en och samma person behöva flera certifieringar?",
+     a:["Nej, det högsta steget täcker alla lägre","Ja, om personen har flera funktioner","Nej, bara en certifiering per person tillåts"],
+     r:1, e:"Har du flera funktioner — exempelvis både TMA-förare och utmärkningsansvarig — kan flera certifieringar krävas samtidigt."},
+    {f:"Vad händer med en certifiering om du byter arbetsgivare?",
+     a:["Den upphör och måste tas om","Den är personlig och följer med dig","Den måste överlåtas av den gamla arbetsgivaren"],
+     r:1, e:"Certifieringen är personlig och följer med vid arbetsgivarbyte. Godkänt certifieringsprov registreras i ID06."}
+  ]
+},
+{
+  del:"B — Steg 1: grundkompetens",
+  not:"Steg 1 kräver ingen certifiering. Arbetsgivaren ska kunna verifiera kompetensen och dokumentera den med kompetensintyg.",
+  fragor:[
+    {f:"Hur bekräftas kompetens enligt steg 1?",
+     a:["Med kompetensintyg från arbetsgivaren","Med Trafikverkets certifieringsprov","Genom registrering hos Transportstyrelsen"],
+     r:0, e:"Steg 1 är inte ett vanligt kursbevis. Arbetsgivaren ska kunna verifiera att arbetstagaren har den säkerhetskompetens arbetsuppgifterna kräver, och dokumentera det med kompetensintyg."},
+    {f:"Vem omfattas av steg 1.1?",
+     a:["Endast arbetsledare","Alla som utför arbete på väg upphandlat av Trafikverket","Endast fordonsförare"],
+     r:1, e:"Den allmänna grundkompetensen gäller alla som utför arbeten på vägen i Trafikverkets upphandlade verksamhet."},
+    {f:"Theo kör sin servicebil till och inom bergarbetsplatsen och använder den som arbetsfordon. Vilket steg tillkommer utöver 1.1?",
+     a:["1.2","1.4","2.2"],
+     r:0, e:"Steg 1.2 gäller förare av väghållningsfordon. Det räcker så länge han inte kör TMA-fordon eller utför intermittent arbete på skyddsklassad väg — då hamnar han på 2.1."},
+    {f:"Vad är den avgörande skillnaden mellan steg 1.2 och steg 1.3?",
+     a:["1.2 gäller fordonsföraren, 1.3 den som utför själva vägarbetet","1.2 gäller sommartid, 1.3 vintertid","1.2 är för anställda, 1.3 för underentreprenörer"],
+     r:0, e:"1.2 handlar om att framföra fordonet, 1.3 om att utföra arbetet på vägen. Kör du fordonet och gör jobbet behöver du båda."},
+    {f:"Vad gäller särskilt för kompetensen enligt steg 1.3?",
+     a:["Den ska vara anpassad efter det arbete som faktiskt utförs","Den är identisk för alla arbetsuppgifter","Den ersätter kravet på 1.1"],
+     r:0, e:"1.3 ska anpassas efter arbetets art. Den som spränger berg vid en väg behöver säkerhetskompetens anpassad just till det arbetet."},
+    {f:"Vilket steg infördes som eget steg i version 2 av regelverket?",
+     a:["1.4 Vakt och lots","1.2 Fordonsförare","2.3 Skyddsanordningsansvarig"],
+     r:0, e:"Vakt och lots avhandlades tidigare inom 1.3 men bröts ut till ett eget steg 1.4 för att tydliggöra kraven för den särskilt utsatta rollen."},
+    {f:"Från vilket datum gäller version 2 av kompetenskraven i Trafikverkets upphandlingar?",
+     a:["1 januari 2023","1 september 2024","1 januari 2026"],
+     r:1, e:"Version 2 gäller i kontrakt skrivna efter 2024-09-01. I äldre kontrakt gäller fortfarande version 1 — därför måste du veta vilket kontrakt du arbetar i."}
+  ]
+},
+{
+  del:"C — Steg 2: certifieringskraven",
+  not:"Steg 2 kräver godkänt certifieringsprov på svenska hos Trafikverket. Certifieringen är giltig i fyra år.",
+  fragor:[
+    {f:"Hur länge är en certifiering enligt steg 2 giltig?",
+     a:["Två år","Fyra år","Tills vidare"],
+     r:1, e:"Fyra år gäller för 2.1, 2.2 och 2.3. Provet ska avläggas på svenska med godkänt resultat."},
+    {f:"Vilka två grupper omfattas av steg 2.1?",
+     a:["Förare av TMA-fordon och förare som utför intermittent arbete på skyddsklassad väg","Alla lastbilsförare över 3,5 ton","Vakter och lotsar"],
+     r:0, e:"Det är de två kriterierna. En vanlig materialtransport med varningslykta räcker med steg 1.2."},
+    {f:"Theo får i uppgift att framföra TMA-fordonet som skyddar bergarbetet. Vad krävs?",
+     a:["Enbart steg 1.2","Certifiering enligt steg 2.1","Certifiering enligt steg 2.3"],
+     r:1, e:"Förare av fordon utrustade med TMA omfattas av steg 2.1 och måste vara certifierade. Grundkompetensen räcker inte."},
+    {f:"Vilket ansvar hör till steg 2.2?",
+     a:["Utmärkning av arbetsplatsen och daglig kontroll av trafik- och skyddsanordningar","Framförande av väghållningsfordon","Sprängning av berg"],
+     r:0, e:"2.2 ansvarar för utmärkningen, för den dagliga kontrollen av trafik- och skyddsanordningar samt för att vakter och lotsar arbetar enligt gällande krav."},
+    {f:"Hur tillgänglig ska den som är certifierad enligt 2.2 vara?",
+     a:["Kontinuerligt tillgänglig för arbetsplatsen","Endast vid etableringen","Endast vid myndighetskontroll"],
+     r:0, e:"Kravet är kontinuerlig tillgänglighet för arbetsplatsen."},
+    {f:"Vad ska finnas i varje aktivt arbetande vaktlag?",
+     a:["Minst en person certifierad enligt steg 2.2","Minst två personer med steg 1.4","En arbetsledare med steg 3.0"],
+     r:0, e:"Minst en person i vaktlaget ska vara certifierad enligt 2.2 och se till att samtliga vakter och lotsar arbetar enligt gällande krav."},
+    {f:"Vad ansvarar en skyddsanordningsansvarig enligt steg 2.3 för?",
+     a:["Att skyddsanordningar, dock inte TMA, etableras enligt krav på fasta arbetsplatser","Allt energiupptagande skydd inklusive TMA","Den dagliga kontrollen av vägmärken"],
+     r:0, e:"Formuleringen är avsiktlig: 2.3 omfattar skyddsanordningar men uttryckligen inte TMA, och gäller fasta arbetsplatser."},
+    {f:"När ska den skyddsanordningsansvarige enligt 2.3 vara på plats?",
+     a:["Alltid vid etablering av skyddsanordning","Endast vid slutbesiktning","Endast om beställaren begär det"],
+     r:0, e:"2.3 ska alltid närvara vid etablering av skyddsanordning och vara tillgänglig för arbetsplatsen när arbete pågår."},
+    {f:"Vad skiljer 2.2 från 2.3 tydligast?",
+     a:["2.2 sköter utmärkning och daglig kontroll, 2.3 svarar för etablering av skyddsanordningar på fasta arbetsplatser","2.2 gäller statliga vägar, 2.3 kommunala","2.3 är en högre nivå som ersätter 2.2"],
+     r:0, e:"Stegen är sidoordnade, inte rangordnade. Har du båda funktionerna behöver du båda certifieringarna."},
+    {f:"Vilka roller omfattas av steg 3?",
+     a:["Vissa roller inom att styra och leda entreprenader och projekteringstjänster","Alla som kör väghållningsfordon","Alla vakter och lotsar"],
+     r:0, e:"Steg 3 riktar sig till roller inom styra och leda — inte till den som utför arbetet på vägen."}
+  ]
+},
+{
+  del:"D — Scenarier: bergarbete intill trafikerad väg",
+  not:"Här kombineras kraven. Läs situationen noga och fråga dig vad personen faktiskt gör i just det ögonblicket.",
+  fragor:[
+    {f:"Theo hänger i rep i en bergskärning vid E45 och skrotar berg medan trafiken passerar nedanför. Vad är minimikravet?",
+     a:["Endast 1.1","1.1 och 1.3","1.1, 1.3 och 2.2"],
+     r:1, e:"Han utför vägarbete där passerande trafik förekommer, alltså 1.3 utöver den allmänna grundkompetensen 1.1. Utmärkningsansvar (2.2) hör inte till rollen som bergstekniker."},
+    {f:"Samma arbete, men Theo kör dessutom själv arbetsfordonet till och inom arbetsplatsen. Vad tillkommer?",
+     a:["1.2","2.1","2.3"],
+     r:0, e:"Steg 1.2 för fordonsföraren. 2.1 aktualiseras först vid TMA-fordon eller intermittent arbete på skyddsklassad väg."},
+    {f:"Theo blir ombedd att stå som vakt och dirigera trafiken en eftermiddag i ett kontrakt skrivet 2025. Vad krävs?",
+     a:["Ingenting utöver 1.3","Kompetens enligt 1.4","Certifiering enligt 2.1"],
+     r:1, e:"I kontrakt med version 2 gäller det egna steget 1.4 för vakt och lots. Dessutom ska någon i vaktlaget vara certifierad enligt 2.2."},
+    {f:"Bergarbetslaget ska sätta upp längsgående barriärer vid en fast arbetsplats. Vem måste närvara?",
+     a:["Den som är certifierad enligt 2.3","Den som är certifierad enligt 2.1","Ingen särskild roll krävs"],
+     r:0, e:"Skyddsanordningsansvarig enligt 2.3 ska alltid närvara vid etablering av skyddsanordning på fasta arbetsplatser."},
+    {f:"Theo utses till arbetsledare och leder bergarbetslaget i entreprenaden. Vilket steg blir aktuellt?",
+     a:["Steg 3","Steg 2.1","Inget nytt steg"],
+     r:0, e:"Roller inom att styra och leda omfattas av steg 3. Notera att exakt vilka roller som träffas framgår av kontraktet och TDOK 2018:0371 — kontrollera alltid mot det aktuella kontraktet."},
+    {f:"Behöver Theo automatiskt 2.1, 2.2 och 2.3 bara för att han är bergstekniker?",
+     a:["Ja, bergarbete är alltid säkerhetsprioriterat","Nej, de nivåerna är kopplade till särskilda funktioner","Ja, om vägen är skyddsklassad"],
+     r:1, e:"Stegen i nivå 2 hänger på funktionerna TMA-förare, utmärkningsansvarig och skyddsanordningsansvarig — inte på yrket. Har han ingen av funktionerna behöver han dem inte."}
+  ]
+}
+];
+
+/* --- rendering --- */
+const stegHolk   = document.getElementById("stegprov");
+const stegStatus = document.getElementById("steg-status");
+const stegPoang  = document.getElementById("steg-poang");
+const stegFyll   = document.getElementById("steg-fyll");
+
+const STEG_TOTALT = STEGPROV.reduce((s,d)=>s+d.fragor.length,0);
+let stegBesvarade = 0, stegRatt = 0;
+
+function stegBar(){
+  stegStatus.textContent = `${stegBesvarade} av ${STEG_TOTALT} besvarade`;
+  stegPoang.textContent  = `${stegRatt} rätt`;
+  stegFyll.style.width   = `${(stegBesvarade/STEG_TOTALT)*100}%`;
+}
+
+function byggStegprov(){
+  stegHolk.innerHTML = "";
+  stegBesvarade = 0; stegRatt = 0;
+  stegBar();
+
+  let nr = 0;
+  STEGPROV.forEach(del=>{
+    const rub = document.createElement("h3");
+    rub.className = "delrubrik";
+    rub.textContent = del.del;
+    stegHolk.appendChild(rub);
+
+    const not = document.createElement("p");
+    not.className = "delnot";
+    not.textContent = del.not;
+    stegHolk.appendChild(not);
+
+    del.fragor.forEach(q=>{
+      nr++;
+      const box = document.createElement("div");
+      box.className = "provfraga";
+      box.dataset.last = "false";
+
+      const topp = document.createElement("div");
+      topp.className = "provfraga__topp";
+      topp.innerHTML = `<span class="provfraga__nr">${nr}</span><span class="provfraga__f"></span>`;
+      topp.querySelector(".provfraga__f").textContent = q.f;
+      box.appendChild(topp);
+
+      const lista = document.createElement("div");
+      lista.className = "svarslista";
+      const bokstav = "ABC";
+      const ordning = blanda(q.a.map((_,i)=>i));
+      ordning.forEach((orig,pos)=>{
+        const b = document.createElement("button");
+        b.className = "svar"; b.type = "button";
+        const bs = document.createElement("span");
+        bs.className = "svar__bokstav"; bs.textContent = bokstav[pos];
+        const tx = document.createElement("span");
+        tx.textContent = q.a[orig];
+        b.appendChild(bs); b.appendChild(tx);
+        b.addEventListener("click", ()=>svaraSteg(box, lista, q, orig, ordning));
+        lista.appendChild(b);
+      });
+      box.appendChild(lista);
+
+      const fork = document.createElement("div");
+      fork.className = "forklaring";
+      fork.hidden = true;
+      box.appendChild(fork);
+
+      stegHolk.appendChild(box);
+    });
+  });
+}
+
+function svaraSteg(box, lista, q, vald, ordning){
+  if(box.dataset.last === "true") return;
+  box.dataset.last = "true";
+
+  [...lista.children].forEach((b,pos)=>{
+    b.disabled = true;
+    if(ordning[pos] === q.r) b.classList.add("ratt");
+    else if(ordning[pos] === vald) b.classList.add("fel");
+  });
+
+  stegBesvarade++;
+  if(vald === q.r) stegRatt++;
+  stegBar();
+
+  const fork = box.querySelector(".forklaring");
+  fork.innerHTML = `<b>${vald === q.r ? "Rätt" : "Fel"}.</b> `;
+  fork.appendChild(document.createTextNode(q.e));
+  fork.hidden = false;
+}
+
+byggStegprov();
+document.getElementById("stegnollstall").addEventListener("click", ()=>{
+  byggStegprov();
+  window.scrollTo({top:0});
+});
+
+
+/* =====================================================================
+   KRAVLISTA — bergtekniker vid statlig väg
+   typ: "lag" = författningskrav | "trv" = beställare/Trafikverket
+        "bransch" = försäkringsvillkor, branschnorm eller arbetsgivarregel
+   ===================================================================== */
+
+const KRAV = [
+{
+  grupp:"Arbete på väg (APV)",
+  not:"Styrs av TDOK 2018:0371. Kravet följer arbetsuppgiften i kontraktet, inte yrkestiteln. Kontrollera vilken regelversion kontraktet åberopar — version 2 gäller i kontrakt efter 2024-09-01.",
+  poster:[
+    {namn:"APV 1.1 Allmän grundkompetens", typ:"trv",
+     galler:"Alla som utför arbete på väg i Trafikverksupphandlad verksamhet. Gäller i praktiken alltid.",
+     verifiering:"Kompetensintyg från arbetsgivaren", giltighet:"Ingen fast giltighetstid — arbetsgivaren ansvarar för att kompetensen är aktuell",
+     kalla:"TDOK 2018:0371, steg 1"},
+    {namn:"APV 1.2 Fordonsförare", typ:"trv",
+     galler:"Om han framför väghållningsfordon — servicebil eller arbetsfordon som ingår i vägarbetet.",
+     verifiering:"Kompetensintyg från arbetsgivaren", giltighet:"Se 1.1",
+     kalla:"TDOK 2018:0371, steg 1"},
+    {namn:"APV 1.3 Utföra vägarbete", typ:"trv",
+     galler:"Om han arbetar på vägbanan eller i vägslänten medan trafik passerar. Den mest typiska nivån för själva bergarbetet. Kompetensen ska vara anpassad efter arbetets art.",
+     verifiering:"Kompetensintyg från arbetsgivaren", giltighet:"Se 1.1",
+     kalla:"TDOK 2018:0371, steg 1"},
+    {namn:"APV 1.4 Vakt och lots", typ:"trv",
+     galler:"Bara om han faktiskt tjänstgör som vakt eller lots. Eget steg i version 2 — tidigare del av 1.3.",
+     verifiering:"Kompetensintyg från arbetsgivaren", giltighet:"Se 1.1",
+     kalla:"TDOK 2018:0371 v2, steg 1"},
+    {namn:"APV 2.1 Vissa fordonsförare", typ:"trv",
+     galler:"Bara om han framför TMA-fordon, eller utför intermittent arbete på skyddsklassad väg.",
+     verifiering:"Trafikverkets certifieringsprov på svenska", giltighet:"4 år — registreras i ID06",
+     kalla:"TDOK 2018:0371, steg 2.1"},
+    {namn:"APV 2.2 Utmärkningsansvarig", typ:"trv",
+     galler:"Bara om han ansvarar för utmärkning, daglig kontroll av trafik- och skyddsanordningar eller för att vakter och lotsar följer kraven. Ska vara kontinuerligt tillgänglig för arbetsplatsen.",
+     verifiering:"Trafikverkets certifieringsprov", giltighet:"4 år",
+     kalla:"TDOK 2018:0371, steg 2.2"},
+    {namn:"APV 2.3 Skyddsanordningsansvarig", typ:"trv",
+     galler:"Bara om han ansvarar för att skyddsanordningar — dock inte TMA — etableras enligt krav på fasta arbetsplatser. Ska alltid närvara vid etablering.",
+     verifiering:"Trafikverkets certifieringsprov", giltighet:"4 år",
+     kalla:"TDOK 2018:0371, steg 2.3"},
+    {namn:"APV 3.0 Styra och leda", typ:"trv",
+     galler:"Bara vid vissa roller inom att styra och leda entreprenader och projekteringstjänster. Vilka roller som träffas framgår av kontraktet.",
+     verifiering:"Certifiering", giltighet:"Enligt regelverket",
+     kalla:"TDOK 2018:0371, steg 3"}
+  ]
+},
+{
+  grupp:"Fallskydd och arbete på höjd",
+  not:"Reglerna finns numera i AFS 2023:11. Föreskriften kräver utbildning och rätt utrustning — men anger ingen certifieringsnivå för reparbete. Den nivån sätts av branschen och av beställaren.",
+  poster:[
+    {namn:"Fallskyddsutbildning", typ:"lag",
+     galler:"Vid arbete där personlig fallskyddsutrustning används. Arbetsgivaren ska se till att utrustningen är anpassad till arbetet och att användaren kan den.",
+     verifiering:"Dokumenterade kunskaper hos arbetsgivaren", giltighet:"Ingen lagstadgad giltighetstid — repetition vanligen vart tredje år enligt branschpraxis",
+     kalla:"AFS 2023:11, 15 kap. (val och användning av personlig skyddsutrustning)"},
+    {namn:"Utbildning i reparbete", typ:"lag",
+     galler:"Vid arbete där linor används för att nå arbetsplatsen, inta arbetsposition och utföra arbete. Egna bestämmelser finns för reparbete i föreskriften.",
+     verifiering:"Utbildning enligt arbetsgivarens bedömning", giltighet:"Sätts av arbetsgivaren",
+     kalla:"AFS 2023:11, kap. om tillfälligt arbete på höjd — särskilda bestämmelser om reparbete"},
+    {namn:"SPRAT eller IRATA Level 1–3", typ:"bransch",
+     galler:"Inte ett lagkrav i sig. Arbetsmiljöverket kräver bara utbildning — men seriösa beställare och repföretag kräver i praktiken certifiering. Level 1 är cirka en veckas kurs som avslutas med oberoende examinator. Level 1 arbetar under en Level 3-supervisor.",
+     verifiering:"Utbildningsbevis från SPRAT eller IRATA", giltighet:"3 år för båda systemen — kontrollera aktuella regler hos respektive organisation",
+     kalla:"SPRAT / IRATA. Branschföreningen Svenskt Reparbete (BFSR) används ofta som kvalitetsmarkör"},
+    {namn:"Räddnings- och undsättningsplan", typ:"lag",
+     galler:"Vid allt reparbete. Den som hänger i sele måste kunna undsättas snabbt — hängtrauma utvecklas på minuter, inte timmar.",
+     verifiering:"Dokumenterad plan och övad rutin på arbetsplatsen", giltighet:"Löpande",
+     kalla:"AFS 2023:1 och AFS 2023:11"},
+    {namn:"Årlig besiktning av fallskyddsutrustning", typ:"lag",
+     galler:"All personlig fallskyddsutrustning. Besiktningen görs av kompetent person och ska dokumenteras.",
+     verifiering:"Besiktningsprotokoll, märkning på utrustningen", giltighet:"12 månader",
+     kalla:"AFS 2023:11 samt tillverkarens anvisning"}
+  ]
+},
+{
+  grupp:"Medicinska kontroller och tjänstbarhetsintyg",
+  not:"Här ligger de krav som oftast glöms bort. Saknas ett giltigt tjänstbarhetsintyg där det krävs kan Arbetsmiljöverket ta ut sanktionsavgift — och intyget krävs innan arbetstagaren börjar arbeta, inte efteråt.",
+  poster:[
+    {namn:"Klättring med stor nivåskillnad", typ:"lag",
+     galler:"Klättring med en nivåskillnad på mer än 13 meter i mast, stolpe, stege, träd eller liknande, där det finns risk att falla fritt eller okontrollerat, eller hamna i läge där undsättning försvåras. Bedöm om reparbetet i bergskärning faller in — riskbedömningen avgör.",
+     verifiering:"Tjänstbarhetsintyg efter läkarundersökning", giltighet:"Högst 12 månader mellan kontrollerna, eller tidigare om intyget anger det. Första kontrollen ska ske innan arbetet påbörjas",
+     kalla:"AFS 2023:15, 8 kap. 1–3 §§ och bilaga 8"},
+    {namn:"Fibrosframkallande damm — kvarts", typ:"lag",
+     galler:"Bergborrning frigör kvartsdamm. Vid exponering krävs medicinsk kontroll med bedömning för tjänstbarhetsintyg.",
+     verifiering:"Tjänstbarhetsintyg", giltighet:"Enligt föreskriften — kontrollen anordnas innan arbetet påbörjas och därefter återkommande",
+     kalla:"AFS 2023:15, 6 kap. 1–5 §§ och bilaga 6"},
+    {namn:"Vibrationer", typ:"lag",
+     galler:"Handhållna borrmaskiner och slående verktyg. Medicinsk kontroll krävs, dock utan krav på tjänstbarhetsintyg.",
+     verifiering:"Medicinsk kontroll", giltighet:"Enligt föreskriften",
+     kalla:"AFS 2023:15, 3 kap. 1–3 §§"},
+    {namn:"Hörselskadligt buller", typ:"lag",
+     galler:"Borrning och skrotning ligger normalt över insatsvärdena för buller.",
+     verifiering:"Hörselundersökning", giltighet:"Enligt föreskriften",
+     kalla:"AFS 2023:10, kapitlet om buller"},
+    {namn:"Individuell utprovning av andningsskydd", typ:"lag",
+     galler:"Vid användning av andningsskydd mot kvartsdamm. Tätsittande skydd ska dessutom täthetsprovas individuellt med kvantitativ eller kvalitativ metod.",
+     verifiering:"Dokumenterad utprovning", giltighet:"Vid byte av modell eller väsentligt förändrat ansikte",
+     kalla:"AFS 2023:11, 15 kap. 9 §"}
+  ]
+},
+{
+  grupp:"Sprängning och explosiva varor",
+  not:"Här skiljer sig kraven åt beroende på om han själv laddar och skjuter, eller bara arbetar på en arbetsplats där sprängning förekommer. Tillstånden ligger på företaget, kompetensen på individen.",
+  poster:[
+    {namn:"Sprängkort klass A", typ:"bransch",
+     galler:"Den som självständigt utför sprängarbete som sprängarbas. Formellt utfärdas kortet av Svenska Bergteknikföreningen, alltså inte av en myndighet — men myndigheter och kommuner accepterar det som kompetensbevis, och utan det beviljas normalt inte tillstånd.",
+     verifiering:"Sprängkort klass A efter kurs, praktik och examination. Kvalifikationen är nivåbestämd i SeQF av Myndigheten för yrkeshögskolan",
+     giltighet:"Kontrollera aktuell giltighetstid hos Svenska Bergteknikföreningen",
+     kalla:"Svenska Bergteknikföreningen"},
+    {namn:"Tillstånd till användning av explosiva varor", typ:"lag",
+     galler:"Företagsnivå. Söks hos kommunen där verksamheten bedrivs, eller där sökanden är bosatt eller har säte om verksamheten sker i flera kommuner.",
+     verifiering:"Kommunalt tillstånd enligt LBE", giltighet:"Enligt beslutet",
+     kalla:"Lagen (2010:1011) om brandfarliga och explosiva varor"},
+    {namn:"Tillstånd till sprängning enligt ordningslagen", typ:"lag",
+     galler:"Krävs framför allt vid sprängning inom detaljplanelagt område. Prövas av Polismyndigheten, som kan sätta villkor med hänsyn till trafik, ordning och säkerhet. Vid generell sprängning ska varje enskilt arbete anmälas.",
+     verifiering:"Polistillstånd", giltighet:"Enligt beslutet",
+     kalla:"Ordningslagen. Polismyndigheten"},
+    {namn:"Föreståndare för explosiva varor", typ:"lag",
+     galler:"Verksamhet som hanterar explosiva varor ska ha utsedd föreståndare med dokumenterad utbildning. Föreståndaren godkänns av tillståndsmyndigheten.",
+     verifiering:"Dokumenterad utbildning, godkännande av tillståndsmyndigheten", giltighet:"Enligt beslutet",
+     kalla:"Lagen (2010:1011) om brandfarliga och explosiva varor, MSB:s föreskrifter"},
+    {namn:"Lämplighetsprövning", typ:"lag",
+     galler:"Den som ska hantera explosiva varor genomgår bakgrundskontroll. Sökanden ska vara känd som skötsam och aktsam.",
+     verifiering:"Prövas i tillståndsärendet", giltighet:"Löpande",
+     kalla:"LBE och tillståndsmyndighetens prövning"}
+  ]
+},
+{
+  grupp:"Maskiner och lyftanordningar",
+  not:"För lift räcker det inte med utbildningsbeviset. Det skriftliga körtillståndet är ett eget krav och utfärdas av arbetsgivaren — vid inhyrning av den som hyr in.",
+  poster:[
+    {namn:"Liftutbildning", typ:"lag",
+     galler:"Den som använder mobil arbetsplattform ska vara väl förtrogen med arbetet och ha teoretiska och praktiska kunskaper för säker användning. Utbildning enligt Liftläroplanen LLP eller SS-ISO 18878 är det vedertagna sättet att uppfylla kravet.",
+     verifiering:"Utbildningsbevis, dokumentation hos arbetsgivaren", giltighet:"Ingen lagstadgad tid — branschpraxis är repetition vart femte år",
+     kalla:"AFS 2023:11, 11 kap. 27 §"},
+    {namn:"Skriftligt körtillstånd för lift", typ:"lag",
+     galler:"Eget krav utöver utbildningen. Arbetsgivaren får bara låta arbetstagare med skriftligt tillstånd använda maskindriven lyftanordning. Tillståndet ska vara personligt och ange vilka lifttyper det avser.",
+     verifiering:"Skriftligt tillstånd från arbetsgivaren", giltighet:"Tills det återkallas",
+     kalla:"AFS 2023:11, 11 kap. 28 §"},
+    {namn:"Fallskydd i lift vid påkörningsrisk", typ:"lag",
+     galler:"Lift uppställd där trafik förekommer. Föraren ska känna till kraven på personligt fallskydd i korgen.",
+     verifiering:"Ingår i liftutbildningen", giltighet:"Löpande",
+     kalla:"AFS 2023:11"},
+    {namn:"Körkort och yrkesförarkompetens", typ:"lag",
+     galler:"B-körkort som grund. C-behörighet och YKB om han framför tung lastbil i yrkesmässig trafik.",
+     verifiering:"Körkort, YKB-bevis", giltighet:"YKB förnyas vart femte år",
+     kalla:"Körkortslagen, lagen om yrkesförarkompetens"}
+  ]
+},
+{
+  grupp:"Brandfarliga heta arbeten",
+  not:"Det här är inte ett lagkrav i egentlig mening utan ett försäkringsvillkor — men konsekvensen av att sakna det är hård: ersättningen kan helt utebli vid brand.",
+  poster:[
+    {namn:"Certifikat Heta Arbeten® eller Brandfarliga Arbeten", typ:"bransch",
+     galler:"Den som utför brandfarliga heta arbeten på tillfällig arbetsplats — kapning med vinkelslip, svetsning, skärning, arbete med varmluft. Krävs även för brandvakt och tillståndsansvarig. Gäller inte på fast arbetsplats med eget brandskydd.",
+     verifiering:"Personcertifikat från godkänd konceptägare, registreras i ID06", giltighet:"5 år",
+     kalla:"Försäkringsbolagens säkerhetsföreskrifter, SBF 506 och normen SBF 2022"},
+    {namn:"Tillståndsansvarig, utförare och brandvakt", typ:"bransch",
+     galler:"Vid heta arbeten ska det finnas en tillståndsansvarig som riskbedömer och utfärdar tillstånd, en eller flera utförare och vid behov brandvakt. Samtliga behöver giltigt certifikat, som ska styrkas innan arbetet påbörjas.",
+     verifiering:"Ifylld riskbedömnings- och tillståndslista", giltighet:"Per arbetstillfälle",
+     kalla:"SBF 506"},
+    {namn:"Arbetstillstånd vid brand- eller explosionsrisk", typ:"lag",
+     galler:"Separat från försäkringskravet. Arbeten som kan orsaka brand eller explosion inom område där explosiv atmosfär kan förekomma kräver arbetstillstånd från arbetsgivaren.",
+     verifiering:"Skriftligt arbetstillstånd", giltighet:"Per arbetstillfälle",
+     kalla:"AFS 2023:10, Risker i arbetsmiljön"}
+  ]
+},
+{
+  grupp:"Grundläggande arbetsmiljö och tillträde",
+  not:"Det som gäller oavsett moment. Flera av punkterna är arbetsgivarens ansvar snarare än individens, men de påverkar vad Theo får göra på plats.",
+  poster:[
+    {namn:"Riskbedömning och arbetsberedning", typ:"lag",
+     galler:"Innan riskfyllt arbetsmoment påbörjas. Arbetstagaren ska förstå arbetsberedningen, riskerna och skyddsåtgärderna.",
+     verifiering:"Dokumenterad riskbedömning, genomgången arbetsberedning", giltighet:"Per moment, uppdateras vid ändrade förhållanden",
+     kalla:"AFS 2023:1 Systematiskt arbetsmiljöarbete"},
+    {namn:"Arbetsmiljöplan och BAS-U", typ:"lag",
+     galler:"Byggarbetsplatser. Bergarbete med sprängning och arbete på höjd hör till de särskilt riskfyllda arbeten som alltid ska framgå av arbetsmiljöplanen.",
+     verifiering:"Arbetsmiljöplan på arbetsplatsen", giltighet:"Under projektets gång",
+     kalla:"AFS 2023:3 Projektering och byggarbetsmiljösamordning"},
+    {namn:"ID06", typ:"bransch",
+     galler:"Krävs i praktiken på alla större entreprenader för tillträde och elektronisk personalliggare. Kompetenser och certifieringar registreras här.",
+     verifiering:"ID06-kort med registrerade behörigheter", giltighet:"Enligt kortet",
+     kalla:"Branschstandard, elektronisk personalliggare enligt skatteförfarandelagen"},
+    {namn:"Säkerhetsintroduktion hos entreprenören", typ:"trv",
+     galler:"Entreprenörens säkerhetsregler på arbetsplatsen ingår i APV 1.1 och ska vara genomgången innan arbete påbörjas.",
+     verifiering:"Dokumenterad introduktion", giltighet:"Per arbetsplats",
+     kalla:"TDOK 2018:0371, steg 1.1"},
+    {namn:"Varselkläder klass 3", typ:"trv",
+     galler:"Alla som utför vägarbete eller vistas på vägarbetsplats. Vid mörker, dis eller dimma tillkommer varselbyxa med lågt sittande reflex i lägst klass 2, med reflex minst 50 mm bred i höjd med fotlederna.",
+     verifiering:"CE-märkning och klassmärkning i plagget", giltighet:"Byts när plagget är slitet eller smutsigt så att synbarheten påverkas",
+     kalla:"EN ISO 20471 klass 3, Trafikverkets krav"},
+    {namn:"Första hjälpen och HLR", typ:"bransch",
+     galler:"Arbetsgivaren ska se till att det finns tillräcklig beredskap för första hjälpen. På avlägsna arbetsplatser intill väg blir kravet i praktiken högre. Ofta ett kontraktskrav.",
+     verifiering:"Utbildningsbevis", giltighet:"Repetition normalt vartannat år",
+     kalla:"AFS 2023:2 samt kontraktskrav"}
+  ]
+}
+];
+
+/* --- rendering --- */
+const kravHolk   = document.getElementById("kravlista");
+const kravFilter = document.getElementById("kravfilter");
+const TYPNAMN = {lag:"Lagkrav", trv:"Beställare", bransch:"Bransch"};
+let aktivtFilter = "alla";
+
+const FILTER = [
+  {id:"alla",    text:"Visa alla"},
+  {id:"lag",     text:"Lagkrav"},
+  {id:"trv",     text:"Beställarkrav"},
+  {id:"bransch", text:"Bransch & försäkring"}
+];
+
+FILTER.forEach(f=>{
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button";
+  b.textContent = f.text;
+  b.setAttribute("aria-pressed", f.id === "alla" ? "true" : "false");
+  b.addEventListener("click", ()=>{
+    aktivtFilter = f.id;
+    [...kravFilter.children].forEach((x,i)=>x.setAttribute("aria-pressed", FILTER[i].id === f.id ? "true":"false"));
+    byggKrav();
+  });
+  kravFilter.appendChild(b);
+});
+
+function byggKrav(){
+  kravHolk.innerHTML = "";
+  let visade = 0;
+
+  KRAV.forEach(g=>{
+    const poster = g.poster.filter(k => aktivtFilter === "alla" || k.typ === aktivtFilter);
+    if(!poster.length) return;
+
+    const rub = document.createElement("h3");
+    rub.className = "kravgrupp";
+    rub.textContent = g.grupp;
+    kravHolk.appendChild(rub);
+
+    const not = document.createElement("p");
+    not.className = "kravnot";
+    not.textContent = g.not;
+    kravHolk.appendChild(not);
+
+    poster.forEach(k=>{
+      visade++;
+      const box = document.createElement("div");
+      box.className = "krav";
+
+      const topp = document.createElement("div");
+      topp.className = "krav__topp";
+      const namn = document.createElement("span");
+      namn.className = "krav__namn";
+      namn.textContent = k.namn;
+      const typ = document.createElement("span");
+      typ.className = "krav__typ krav__typ--" + k.typ;
+      typ.textContent = TYPNAMN[k.typ];
+      topp.appendChild(namn); topp.appendChild(typ);
+      box.appendChild(topp);
+
+      [["Gäller när", k.galler],
+       ["Verifieras", k.verifiering],
+       ["Giltighet", k.giltighet]].forEach(([etikett, varde])=>{
+        const rad = document.createElement("div");
+        rad.className = "krav__rad";
+        const e = document.createElement("span");
+        e.className = "krav__etikett"; e.textContent = etikett;
+        const v = document.createElement("span");
+        v.className = "krav__varde"; v.textContent = varde;
+        rad.appendChild(e); rad.appendChild(v);
+        box.appendChild(rad);
+      });
+
+      const kalla = document.createElement("div");
+      kalla.className = "krav__kalla";
+      kalla.textContent = "Källa: " + k.kalla;
+      box.appendChild(kalla);
+
+      kravHolk.appendChild(box);
+    });
+  });
+
+  if(!visade){
+    const tom = document.createElement("p");
+    tom.className = "kravnot";
+    tom.textContent = "Inga poster matchar filtret.";
+    kravHolk.appendChild(tom);
+  }
+}
+
+byggKrav();
 
 </script>
 </body>
