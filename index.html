@@ -218,12 +218,12 @@ footer p{max-width:66ch}
 
 <nav class="flikar">
   <div class="wrap">
-    <div class="flikrad" role="tablist">
-      <button class="flik" role="tab" aria-selected="true" data-panel="kunskap">Kunskapsbank</button>
-      <button class="flik" role="tab" aria-selected="false" data-panel="trana">Träna</button>
-      <button class="flik" role="tab" aria-selected="false" data-panel="slutprov">Slutprov</button>
-      <button class="flik" role="tab" aria-selected="false" data-panel="krav">Kravlista</button>
-      <button class="flik" role="tab" aria-selected="false" data-panel="facit">Facit</button>
+    <div class="flikrad" role="tablist" aria-label="Övningsavsnitt">
+      <button class="flik" id="flik-kunskap" role="tab" aria-selected="true" aria-controls="panel-kunskap" data-panel="kunskap">Kunskapsbank</button>
+      <button class="flik" id="flik-trana" role="tab" aria-selected="false" aria-controls="panel-trana" tabindex="-1" data-panel="trana">Träna</button>
+      <button class="flik" id="flik-slutprov" role="tab" aria-selected="false" aria-controls="panel-slutprov" tabindex="-1" data-panel="slutprov">Slutprov</button>
+      <button class="flik" id="flik-krav" role="tab" aria-selected="false" aria-controls="panel-krav" tabindex="-1" data-panel="krav">Kravlista</button>
+      <button class="flik" id="flik-facit" role="tab" aria-selected="false" aria-controls="panel-facit" tabindex="-1" data-panel="facit">Facit</button>
     </div>
   </div>
 </nav>
@@ -231,14 +231,14 @@ footer p{max-width:66ch}
 <main>
   <div class="wrap">
 
-    <section class="panel" id="panel-kunskap" role="tabpanel">
+    <section class="panel" id="panel-kunskap" role="tabpanel" aria-labelledby="flik-kunskap" tabindex="0">
       <h2 class="avsnitt">Kunskapsbank</h2>
       <p class="underrad">Ett avsnitt per kompetensområde i kompetensplanen. Källhänvisningarna under varje rubrik är de som Trafikverket själva anger för området.</p>
       <div id="moduler"></div>
       <div class="kallor" id="kallor"></div>
     </section>
 
-    <section class="panel" id="panel-trana" role="tabpanel" hidden>
+    <section class="panel" id="panel-trana" role="tabpanel" aria-labelledby="flik-trana" tabindex="0" hidden>
       <h2 class="avsnitt">Träna per område</h2>
       <p class="underrad">Välj ett eller flera kompetensområden. Frågorna blandas och svarsalternativen slumpas varje gång.</p>
       <div id="trana-start">
@@ -267,7 +267,7 @@ footer p{max-width:66ch}
       <div id="trana-slut" hidden></div>
     </section>
 
-    <section class="panel" id="panel-slutprov" role="tabpanel" hidden>
+    <section class="panel" id="panel-slutprov" role="tabpanel" aria-labelledby="flik-slutprov" tabindex="0" hidden>
       <h2 class="avsnitt">Slutprov</h2>
       <p class="underrad">
         Hela frågebanken i kompetensplanens ordning. Klicka på ett svar så färgas det direkt
@@ -285,7 +285,7 @@ footer p{max-width:66ch}
       <div class="provfot"><button class="knapp knapp--tyst" id="nollstallknapp">Nollställ</button></div>
     </section>
 
-    <section class="panel" id="panel-krav" role="tabpanel" hidden>
+    <section class="panel" id="panel-krav" role="tabpanel" aria-labelledby="flik-krav" tabindex="0" hidden>
       <h2 class="avsnitt">Kravlista: bergtekniker vid statlig väg</h2>
       <p class="underrad">Behörigheter och intyg som kan bli aktuella vid bergsäkring, borrning, nätning, bultning och skrotning intill trafikerad väg. Filtrera på vem som ställer kravet.</p>
       <div class="valrad" id="kravfilter"></div>
@@ -301,7 +301,7 @@ footer p{max-width:66ch}
       </div>
     </section>
 
-    <section class="panel" id="panel-facit" role="tabpanel" hidden>
+    <section class="panel" id="panel-facit" role="tabpanel" aria-labelledby="flik-facit" tabindex="0" hidden>
       <h2 class="avsnitt">Facit</h2>
       <p class="underrad">Hela frågebanken med rätt svar, motivering och källhänvisning, sorterad per kompetensområde.</p>
       <div id="facit"></div>
@@ -1722,14 +1722,30 @@ function forklaringstext(el, q, ratt){
 }
 
 /* ---------------- Flikar ---------------- */
-const flikar = document.querySelectorAll(".flik");
-flikar.forEach(f=>{
+const flikar = [...document.querySelectorAll(".flik")];
+flikar.forEach((f, index)=>{
   f.addEventListener("click", ()=>{
-    flikar.forEach(x=>x.setAttribute("aria-selected", x===f ? "true":"false"));
+    flikar.forEach(x=>{
+      x.setAttribute("aria-selected", String(x === f));
+      x.tabIndex = x === f ? 0 : -1;
+    });
     document.querySelectorAll(".panel").forEach(p=>{
       p.hidden = p.id !== "panel-" + f.dataset.panel;
     });
     window.scrollTo({top:0});
+  });
+  f.addEventListener("keydown", event=>{
+    const destinations = {
+      ArrowLeft: (index + flikar.length - 1) % flikar.length,
+      ArrowRight: (index + 1) % flikar.length,
+      Home: 0,
+      End: flikar.length - 1,
+    };
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    const next = flikar[destinations[event.key]];
+    next.click();
+    next.focus();
   });
 });
 
@@ -1775,11 +1791,11 @@ const KALLOR = [
    d:"Vägmärkenas indelning och betydelse, samt reglerna om tillfälliga vägmarkeringar i gul färg.", v:"riksdagen.se"},
   {t:"Trafikförordningen (1998:1276), 12 kap.", u:"https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/trafikforordning-19981276_sfs-1998-1276/",
    d:"Bestämmelser för väghållningsarbete — vilka trafikregler som får frångås och under vilka villkor.", v:"riksdagen.se"},
-  {t:"TSFS 2019:74 — vägmärken och andra anordningar", u:"https://www.transportstyrelsen.se/vagmarken",
+  {t:"TSFS 2019:74 — vägmärken och andra anordningar", u:"https://www.transportstyrelsen.se/sv/vagtrafik/trafikregler-och-vagmarken/vagmarken/",
    d:"Placering, storlek, upprepning och förvarning. Reglerar bland annat 250-metersregeln för varningsmärken.", v:"transportstyrelsen.se"},
   {t:"Arbeta med väghållningsfordon", u:"https://trafikverket.diva-portal.org/smash/record.jsf?pid=diva2:1530525",
    d:"Trafikverkets häfte om varningslyktor, fordonsutmärkning, X2-mått och skyddsfordon. Utgåva 3, maj 2022.", v:"trafikverket.diva-portal.org"},
-  {t:"Arbetsmiljöverkets föreskrifter", u:"https://www.av.se/arbetsmiljoarbete-och-inspektioner/foreskrifter/",
+  {t:"Arbetsmiljöverkets föreskrifter", u:"https://www.av.se/foreskrifter",
    d:"AFS 2023:1 systematiskt arbetsmiljöarbete, AFS 2023:3 byggarbetsmiljö och AFS 2023:13 risker i arbetsmiljön.", v:"av.se"}
 ];
 const kallorHolk = document.getElementById("kallor");
